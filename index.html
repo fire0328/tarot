@@ -1,0 +1,4533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>塔罗之镜 - 探索内心的智慧指引</title>
+  <style>
+/* ============================================
+   塔罗之镜 - 全部样式
+   ============================================ */
+
+/* === CSS Variables === */
+:root {
+  --bg-primary: #0a0a1a;
+  --bg-secondary: #12122a;
+  --bg-card: #1a1a3e;
+  --bg-card-hover: #242450;
+  --gold-primary: #d4af37;
+  --gold-light: #f4d03f;
+  --gold-dark: #996515;
+  --text-primary: #e8e8f0;
+  --text-secondary: #a0a0c0;
+  --accent-purple: #6b3fa0;
+  --accent-blue: #2d5fa0;
+  --reversed-red: #c44040;
+  --success-green: #40a060;
+  --font-main: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-decorative: "Georgia", "STSong", serif;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-glow: 0 0 20px rgba(212, 175, 55, 0.3);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.4s ease;
+  --transition-slow: 0.8s ease;
+}
+
+/* === Reset & Base === */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* === Particles Background === */
+#particles-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* === App Container === */
+#app {
+  position: relative;
+  min-height: 100vh;
+  z-index: 1;
+}
+
+/* === Page System === */
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 2rem;
+  animation: fadeIn 0.6s ease;
+}
+
+.page.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Typography === */
+.section-title {
+  font-family: var(--font-decorative);
+  font-size: 1.8rem;
+  color: var(--gold-primary);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.1em;
+}
+
+/* === Buttons === */
+.btn {
+  font-family: var(--font-main);
+  font-size: 1rem;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-primary));
+  color: #1a1a2e;
+  border: 1px solid var(--gold-primary);
+}
+
+.btn--primary:not(:disabled):hover {
+  background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid rgba(160, 160, 192, 0.3);
+}
+
+.btn--ghost:hover {
+  color: var(--text-primary);
+  border-color: var(--gold-primary);
+}
+
+.btn--glow {
+  animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 5px rgba(212, 175, 55, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(212, 175, 55, 0.6), 0 0 50px rgba(212, 175, 55, 0.2); }
+}
+
+/* === Landing Page === */
+.landing__content {
+  text-align: center;
+  max-width: 600px;
+}
+
+.landing__card-float {
+  margin-bottom: 2rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+.landing__title {
+  font-family: var(--font-decorative);
+  font-size: 3.5rem;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.15em;
+}
+
+.landing__subtitle {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.landing__hint {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  opacity: 0.7;
+  margin-bottom: 2.5rem;
+  font-style: italic;
+}
+
+/* === Tarot Card (decorative/back) === */
+.tarot-card {
+  width: 120px;
+  height: 180px;
+  perspective: 1000px;
+  margin: 0 auto;
+}
+
+.tarot-card--large {
+  width: 180px;
+  height: 270px;
+}
+
+.tarot-card__inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.tarot-card__inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.tarot-card__back,
+.tarot-card__front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--gold-dark);
+}
+
+.tarot-card__back {
+  background: linear-gradient(135deg, #1a1040, #2a1060, #1a1040);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-back__pattern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-back__symbol {
+  font-size: 1.5rem;
+  color: var(--gold-primary);
+  opacity: 0.8;
+}
+
+.card-back__symbol--center {
+  font-size: 2.5rem;
+  animation: spinSlow 8s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.tarot-card__front {
+  background: linear-gradient(180deg, #1a1a3e, #0f0f2a);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  gap: 0.4rem;
+}
+
+.card-front__number {
+  font-family: var(--font-decorative);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.card-front__name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--gold-primary);
+  text-align: center;
+}
+
+.card-front__suit-symbol {
+  font-size: 2rem;
+  margin: 0.3rem 0;
+}
+
+.card-front__orientation {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.card-front__orientation--upright {
+  background: rgba(64, 160, 96, 0.2);
+  color: var(--success-green);
+  border: 1px solid rgba(64, 160, 96, 0.4);
+}
+
+.card-front__orientation--reversed {
+  background: rgba(196, 64, 64, 0.2);
+  color: var(--reversed-red);
+  border: 1px solid rgba(196, 64, 64, 0.4);
+}
+
+.card-front__keywords {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 0.3rem;
+}
+
+/* === Question Page === */
+.question__content {
+  max-width: 650px;
+  width: 100%;
+}
+
+.question__guide {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.question__input-wrap {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.question__textarea {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-family: var(--font-main);
+  resize: none;
+  transition: border-color var(--transition-fast);
+  line-height: 1.6;
+}
+
+.question__textarea:focus {
+  outline: none;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.question__textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.question__counter {
+  position: absolute;
+  bottom: 0.8rem;
+  right: 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.question__examples {
+  margin-bottom: 2rem;
+}
+
+.question__examples-title {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.8rem;
+}
+
+.question__example-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid rgba(160, 160, 192, 0.2);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.tag:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-primary);
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.question__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* === Spread Selection === */
+.spread-select__content {
+  max-width: 800px;
+  width: 100%;
+}
+
+.spread-select__recommendation {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.spread-select__recommendation p {
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.spread-select__recommended-name {
+  font-size: 1.4rem;
+  color: var(--gold-primary);
+  font-weight: 600;
+}
+
+.spread-select__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.spread-card {
+  background: var(--bg-card);
+  border: 2px solid rgba(160, 160, 192, 0.15);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.spread-card:hover {
+  border-color: var(--gold-primary);
+  background: var(--bg-card-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.spread-card.selected {
+  border-color: var(--gold-primary);
+  background: rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+.spread-card.recommended {
+  position: relative;
+}
+
+.spread-card.recommended::after {
+  content: "推荐";
+  position: absolute;
+  top: -8px;
+  right: 12px;
+  font-size: 0.7rem;
+  background: var(--gold-primary);
+  color: #1a1a2e;
+  padding: 0.15rem 0.6rem;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.spread-card__name {
+  font-size: 1.2rem;
+  color: var(--gold-primary);
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.spread-card__count {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.8rem;
+}
+
+.spread-card__dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.spread-card__dot {
+  width: 10px;
+  height: 14px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 2px;
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.spread-card__desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.spread-select__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* === Drawing Page === */
+.drawing__content {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 4rem);
+}
+
+.drawing__header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.drawing__progress {
+  margin-bottom: 1rem;
+}
+
+#draw-progress-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.progress-bar {
+  width: 200px;
+  height: 4px;
+  background: var(--bg-card);
+  border-radius: 2px;
+  margin: 0.5rem auto 0;
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary));
+  border-radius: 2px;
+  transition: width var(--transition-medium);
+}
+
+.drawing__position-info {
+  padding: 1rem 2rem;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: var(--radius-md);
+  display: inline-block;
+}
+
+.drawing__position-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.3rem;
+}
+
+.drawing__position-name {
+  font-size: 1.4rem;
+  color: var(--gold-primary);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.drawing__position-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Spread preview (small cards in layout) */
+.drawing__spread-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+  min-height: 80px;
+}
+
+.preview-slot {
+  width: 45px;
+  height: 65px;
+  border: 2px dashed rgba(160, 160, 192, 0.3);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.preview-slot.current {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+  animation: pulseGlow 1.5s infinite;
+}
+
+.preview-slot.filled {
+  border-style: solid;
+  border-color: var(--gold-dark);
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.preview-slot__label {
+  position: absolute;
+  bottom: -18px;
+  font-size: 0.6rem;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+/* Deck fan */
+.drawing__deck-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 2rem;
+}
+
+.drawing__deck-hint {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+}
+
+.deck-fan {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 200px;
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+}
+
+.deck-fan__card {
+  width: 50px;
+  height: 80px;
+  background: linear-gradient(135deg, #1a1040, #2a1060);
+  border: 1.5px solid var(--gold-dark);
+  border-radius: 4px;
+  position: absolute;
+  bottom: 0;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-origin: bottom center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deck-fan__card::after {
+  content: "✦";
+  color: var(--gold-primary);
+  opacity: 0.6;
+  font-size: 1rem;
+}
+
+.deck-fan__card:hover {
+  transform: var(--fan-rotate) translateY(-25px) !important;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+  border-color: var(--gold-primary);
+  z-index: 100 !important;
+}
+
+/* === Card Reveal Overlay === */
+.card-reveal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(5, 5, 15, 0.9);
+  z-index: 1000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.card-reveal-overlay.active {
+  display: flex;
+}
+
+.card-reveal__card {
+  animation: cardAppear 0.5s ease;
+}
+
+@keyframes cardAppear {
+  from { transform: scale(0.5) translateY(50px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.card-reveal__continue {
+  animation: fadeIn 0.5s ease 0.8s both;
+}
+
+/* === Reading Page === */
+.reading__content {
+  max-width: 800px;
+  width: 100%;
+  padding-bottom: 3rem;
+}
+
+#page-reading.active {
+  align-items: flex-start;
+  padding-top: 3rem;
+}
+
+.reading__question-display {
+  text-align: center;
+  padding: 1rem 2rem;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(160, 160, 192, 0.15);
+  margin-bottom: 2rem;
+}
+
+.reading__question-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.reading__question-text {
+  color: var(--gold-primary);
+  font-weight: 500;
+}
+
+.reading__spread-display {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.reading-card-mini {
+  width: 70px;
+  text-align: center;
+}
+
+.reading-card-mini__visual {
+  width: 60px;
+  height: 90px;
+  background: var(--bg-card);
+  border: 2px solid var(--gold-dark);
+  border-radius: var(--radius-sm);
+  margin: 0 auto 0.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  font-size: 0.65rem;
+  color: var(--gold-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.reading-card-mini__visual:hover {
+  border-color: var(--gold-primary);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-3px);
+}
+
+.reading-card-mini__visual.reversed {
+  border-color: var(--reversed-red);
+}
+
+.reading-card-mini__position {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+/* Card detail sections */
+.reading__cards-detail {
+  margin-bottom: 2rem;
+}
+
+.card-detail {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(160, 160, 192, 0.1);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  transition: border-color var(--transition-fast);
+}
+
+.card-detail:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.card-detail__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card-detail__position {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+}
+
+.card-detail__name {
+  font-size: 1.1rem;
+  color: var(--gold-primary);
+  font-weight: 600;
+}
+
+.card-detail__badge {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 20px;
+}
+
+.card-detail__badge--upright {
+  background: rgba(64, 160, 96, 0.15);
+  color: var(--success-green);
+}
+
+.card-detail__badge--reversed {
+  background: rgba(196, 64, 64, 0.15);
+  color: var(--reversed-red);
+}
+
+.card-detail__meaning {
+  color: var(--text-primary);
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+/* Synthesis & Advice */
+.reading__synthesis,
+.reading__advice {
+  background: var(--bg-secondary);
+  border: 2px solid rgba(212, 175, 55, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.reading__synthesis-title,
+.reading__advice-title {
+  font-family: var(--font-decorative);
+  font-size: 1.2rem;
+  color: var(--gold-primary);
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.reading__synthesis-text,
+.reading__advice-text {
+  color: var(--text-primary);
+  line-height: 2;
+  font-size: 0.95rem;
+}
+
+.reading__actions {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* === Mobile: Touch-friendly overrides === */
+
+/* Tap targets minimum 44px */
+@media (hover: none) and (pointer: coarse) {
+  .btn {
+    min-height: 48px;
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+  }
+
+  .tag {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0.6rem 1.2rem;
+  }
+
+  .spread-card {
+    padding: 1.2rem;
+  }
+
+  .deck-fan__card {
+    min-width: 44px;
+    min-height: 60px;
+  }
+}
+
+/* === Responsive: Tablet === */
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+
+  .page {
+    padding: 1.5rem 1rem;
+  }
+
+  .page.active {
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
+
+  #page-landing.active {
+    align-items: center;
+    padding-top: 0;
+  }
+
+  .landing__title {
+    font-size: 2.5rem;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+  }
+
+  .spread-select__grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .spread-card {
+    padding: 1.2rem;
+  }
+
+  .drawing__content {
+    min-height: auto;
+  }
+
+  .drawing__header {
+    margin-bottom: 1rem;
+  }
+
+  .drawing__position-info {
+    padding: 0.8rem 1.2rem;
+    display: block;
+    width: 100%;
+  }
+
+  .drawing__position-name {
+    font-size: 1.2rem;
+  }
+
+  .drawing__spread-preview {
+    gap: 0.5rem;
+    margin: 1rem 0;
+    min-height: 60px;
+  }
+
+  .preview-slot {
+    width: 35px;
+    height: 50px;
+  }
+
+  .preview-slot__label {
+    font-size: 0.5rem;
+    bottom: -14px;
+  }
+
+  /* Mobile: deck becomes horizontal scroll strip */
+  .deck-fan {
+    height: auto;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+    gap: 6px;
+    padding: 1rem 0.5rem;
+    position: static;
+  }
+
+  .deck-fan__card {
+    position: static;
+    width: 100%;
+    height: 68px;
+    transform: none !important;
+    border-radius: 6px;
+  }
+
+  .deck-fan__card:hover {
+    transform: translateY(-4px) !important;
+  }
+
+  .deck-fan__card:active {
+    transform: scale(0.95) !important;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+    border-color: var(--gold-primary);
+  }
+
+  .drawing__deck-area {
+    justify-content: flex-start;
+    padding-bottom: 1rem;
+  }
+
+  .drawing__deck-hint {
+    margin-bottom: 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .question__example-tags {
+    flex-direction: column;
+  }
+
+  .question__actions {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .question__actions .btn {
+    width: 100%;
+  }
+
+  .spread-select__actions {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .spread-select__actions .btn {
+    width: 100%;
+  }
+
+  .card-detail__header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .card-detail {
+    padding: 1.2rem;
+  }
+
+  .tarot-card--large {
+    width: 140px;
+    height: 210px;
+  }
+
+  .card-reveal-overlay {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+
+  .reading__spread-display {
+    gap: 0.6rem;
+  }
+
+  .reading-card-mini {
+    width: 60px;
+  }
+
+  .reading-card-mini__visual {
+    width: 50px;
+    height: 75px;
+  }
+
+  .reading__synthesis,
+  .reading__advice {
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+  }
+
+  #page-reading.active {
+    padding-top: 2rem;
+  }
+}
+
+/* === Responsive: Small Phone === */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+
+  .page {
+    padding: 1rem 0.8rem;
+  }
+
+  .landing__title {
+    font-size: 2rem;
+  }
+
+  .landing__subtitle {
+    font-size: 1rem;
+  }
+
+  .landing__card-float {
+    margin-bottom: 1.5rem;
+  }
+
+  .tarot-card {
+    width: 90px;
+    height: 135px;
+  }
+
+  .section-title {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .question__textarea {
+    font-size: 1rem;
+    padding: 1rem;
+  }
+
+  .question__guide {
+    font-size: 0.85rem;
+  }
+
+  .deck-fan {
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 5px;
+    padding: 0.8rem 0.3rem;
+  }
+
+  .deck-fan__card {
+    height: 60px;
+    border-radius: 4px;
+  }
+
+  .deck-fan__card::after {
+    font-size: 0.8rem;
+  }
+
+  .drawing__position-info {
+    padding: 0.7rem 1rem;
+  }
+
+  .drawing__position-name {
+    font-size: 1.1rem;
+  }
+
+  .drawing__position-desc {
+    font-size: 0.8rem;
+  }
+
+  .preview-slot {
+    width: 28px;
+    height: 40px;
+  }
+
+  .preview-slot__label {
+    font-size: 0.45rem;
+  }
+
+  .spread-card__name {
+    font-size: 1.05rem;
+  }
+
+  .card-detail {
+    padding: 1rem;
+  }
+
+  .card-detail__name {
+    font-size: 1rem;
+  }
+
+  .card-detail__meaning {
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .reading__synthesis,
+  .reading__advice {
+    padding: 1rem;
+  }
+
+  .reading__synthesis-text,
+  .reading__advice-text {
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .reading__synthesis-text p,
+  .reading__advice-text p {
+    margin-bottom: 0.8rem;
+  }
+
+  .tarot-card--large {
+    width: 120px;
+    height: 180px;
+  }
+
+  .card-front__name {
+    font-size: 1rem;
+  }
+
+  .card-front__suit-symbol {
+    font-size: 1.5rem;
+  }
+}
+
+/* === Safe area for notched phones === */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .page {
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  }
+
+  .card-reveal-overlay {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* === Prevent zoom on input focus (iOS) === */
+@media (max-width: 768px) {
+  .question__textarea {
+    font-size: 16px;
+  }
+}
+
+  </style>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <canvas id="particles-bg"></canvas>
+
+    <!-- 欢迎页 -->
+    <section id="page-landing" class="page active">
+      <div class="landing__content">
+        <div class="landing__card-float">
+          <div class="tarot-card tarot-card--decorative">
+            <div class="tarot-card__inner">
+              <div class="tarot-card__back">
+                <div class="card-back__pattern">
+                  <span class="card-back__symbol">☽</span>
+                  <span class="card-back__symbol card-back__symbol--center">✦</span>
+                  <span class="card-back__symbol">☾</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h1 class="landing__title">塔罗之镜</h1>
+        <p class="landing__subtitle">探索内心的智慧指引</p>
+        <p class="landing__hint">静下心来，想好你的问题…</p>
+        <button class="btn btn--primary btn--glow" id="btn-start">开始占卜</button>
+      </div>
+    </section>
+
+    <!-- 提问页 -->
+    <section id="page-question" class="page">
+      <div class="question__content">
+        <h2 class="section-title">✦ 向塔罗提问 ✦</h2>
+        <p class="question__guide">将你心中的疑问告诉塔罗牌，它会为你指引方向</p>
+        <div class="question__input-wrap">
+          <textarea id="question-input" class="question__textarea" placeholder="请输入你想问塔罗牌的问题…" maxlength="200" rows="3"></textarea>
+          <span class="question__counter"><span id="char-count">0</span>/200</span>
+        </div>
+        <div class="question__examples">
+          <p class="question__examples-title">问题示例：</p>
+          <div class="question__example-tags">
+            <button class="tag" data-question="我和TA的感情会怎样发展？">💕 我和TA的感情会怎样发展？</button>
+            <button class="tag" data-question="这份工作适合我吗？">💼 这份工作适合我吗？</button>
+            <button class="tag" data-question="这个月我的运势如何？">🌙 这个月我的运势如何？</button>
+            <button class="tag" data-question="我目前最需要注意什么？">🔮 我目前最需要注意什么？</button>
+            <button class="tag" data-question="我该如何找到人生方向？">✨ 我该如何找到人生方向？</button>
+          </div>
+        </div>
+        <div class="question__actions">
+          <button class="btn btn--ghost" id="btn-back-landing">← 返回</button>
+          <button class="btn btn--primary" id="btn-ask" disabled>请求指引 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 牌阵选择 -->
+    <section id="page-spread" class="page">
+      <div class="spread-select__content">
+        <h2 class="section-title">✦ 选择牌阵 ✦</h2>
+        <div class="spread-select__recommendation">
+          <p>根据你的问题，推荐使用：</p>
+          <div class="spread-select__recommended-name" id="recommended-spread-name"></div>
+        </div>
+        <div class="spread-select__grid" id="spread-grid"></div>
+        <div class="spread-select__actions">
+          <button class="btn btn--ghost" id="btn-back-question">← 修改问题</button>
+          <button class="btn btn--primary" id="btn-confirm-spread">确认牌阵 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 抽牌页 -->
+    <section id="page-drawing" class="page">
+      <div class="drawing__content">
+        <div class="drawing__header">
+          <div class="drawing__progress">
+            <span id="draw-progress-text">第 1/3 张</span>
+            <div class="progress-bar">
+              <div class="progress-bar__fill" id="draw-progress-bar"></div>
+            </div>
+          </div>
+          <div class="drawing__position-info">
+            <div class="drawing__position-label">请为以下位置选择一张牌</div>
+            <div class="drawing__position-name" id="current-position-name">过去</div>
+            <div class="drawing__position-desc" id="current-position-desc">影响当前局势的过去因素</div>
+          </div>
+        </div>
+
+        <div class="drawing__spread-preview" id="spread-preview"></div>
+
+        <div class="drawing__deck-area">
+          <p class="drawing__deck-hint">✦ 跟随直觉，选择一张牌 ✦</p>
+          <div class="deck-fan" id="deck-fan"></div>
+        </div>
+      </div>
+
+      <!-- 翻牌动画覆盖层 -->
+      <div class="card-reveal-overlay" id="card-reveal-overlay">
+        <div class="card-reveal__card" id="reveal-card">
+          <div class="tarot-card tarot-card--large">
+            <div class="tarot-card__inner" id="reveal-card-inner">
+              <div class="tarot-card__back">
+                <div class="card-back__pattern">
+                  <span class="card-back__symbol">☽</span>
+                  <span class="card-back__symbol card-back__symbol--center">✦</span>
+                  <span class="card-back__symbol">☾</span>
+                </div>
+              </div>
+              <div class="tarot-card__front" id="reveal-card-front">
+                <div class="card-front__number" id="reveal-card-number"></div>
+                <div class="card-front__name" id="reveal-card-name"></div>
+                <div class="card-front__suit-symbol" id="reveal-card-symbol"></div>
+                <div class="card-front__orientation" id="reveal-card-orientation"></div>
+                <div class="card-front__keywords" id="reveal-card-keywords"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn--primary card-reveal__continue" id="btn-continue-draw">继续抽牌 →</button>
+      </div>
+    </section>
+
+    <!-- 解读页 -->
+    <section id="page-reading" class="page">
+      <div class="reading__content">
+        <h2 class="section-title">✦ 塔罗解读 ✦</h2>
+        <div class="reading__question-display">
+          <span class="reading__question-label">你的问题：</span>
+          <span class="reading__question-text" id="reading-question"></span>
+        </div>
+
+        <div class="reading__spread-display" id="reading-spread"></div>
+
+        <div class="reading__cards-detail" id="reading-cards-detail"></div>
+
+        <div class="reading__synthesis" id="reading-synthesis">
+          <h3 class="reading__synthesis-title">✦ 综合解读 ✦</h3>
+          <div class="reading__synthesis-text" id="synthesis-text"></div>
+        </div>
+
+        <div class="reading__advice" id="reading-advice">
+          <h3 class="reading__advice-title">✦ 塔罗建议 ✦</h3>
+          <div class="reading__advice-text" id="advice-text"></div>
+        </div>
+
+        <div class="reading__actions">
+          <button class="btn btn--primary btn--glow" id="btn-restart">重新占卜</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+// === Tarot Data ===
+
+const TAROT_DATA = {
+  majorArcana: [
+    {
+      id: "major-00",
+      number: 0,
+      name: "愚者",
+      nameEn: "The Fool",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "风",
+      symbol: "🌀",
+      keywords: ["新开始", "冒险", "天真", "自由"],
+      upright: {
+        general: "一段全新旅程即将展开，带着信任与勇气迈出第一步。放下过多的计算，顺应内心的召唤前行。",
+        love: "一段充满新鲜感的恋情正在萌芽，或现有关系将迎来全新篇章。以开放的心态去感受对方，不要被过去的经验束缚。",
+        career: "新的工作机会或创业灵感出现，适合大胆尝试未知领域。不要因为缺乏经验而退缩，初学者的心态反而是你最大的优势。",
+        spiritual: "灵魂渴望自由与探索，现在是放下旧有信念、拥抱未知的时刻。信任宇宙的安排，让直觉引领你走向新的觉醒。"
+      },
+      reversed: {
+        general: "鲁莽行事可能带来不必要的风险，或者因过度恐惧而迟迟不敢行动。需要在冲动与犹豫之间找到平衡。",
+        love: "感情中可能过于轻率，没有认真对待对方的感受。也可能因害怕受伤而拒绝敞开心扉，错过真挚的连接。",
+        career: "缺乏计划的行动可能导致失败，或者过度谨慎错失良机。重新审视你的方向，确保冒险是经过深思熟虑的。",
+        spiritual: "内心的恐惧阻碍了灵性成长，不愿走出舒适区。或者盲目追随他人的信仰而忽略了自己的内在智慧。"
+      }
+    },
+    {
+      id: "major-01",
+      number: 1,
+      name: "魔术师",
+      nameEn: "The Magician",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "风",
+      symbol: "✦",
+      keywords: ["创造", "意志力", "技巧", "显化"],
+      upright: {
+        general: "你拥有将想法变为现实的一切资源和能力。集中意志力，把握当下的时机去创造你想要的生活。",
+        love: "你有能力主动创造理想的感情关系，展现真实的自己会吸引到对的人。在关系中，沟通和主动表达是关键。",
+        career: "技能和资源已经就位，是时候展示你的才华了。新项目或提案会得到认可，善用你的专业知识去推动事业发展。",
+        spiritual: "你正在觉醒内在的创造力量，意识到思想可以塑造现实。通过冥想和专注练习，强化心灵与宇宙的连接。"
+      },
+      reversed: {
+        general: "才能被浪费或误用，可能存在欺骗或操控的情况。检查自己是否在逃避行动，或者有人在利用你的信任。",
+        love: "感情中可能存在不真诚的交流或操控行为。注意对方是否言行一致，同时也反省自己是否在隐瞒什么。",
+        career: "能力未能充分发挥，或者在工作中感到力不从心。可能有人在背后搞小动作，保持警惕并专注于提升自己。",
+        spiritual: "灵性力量被误导或滥用，可能过于执着于控制结果。放下对外在成就的执念，回归内心的真实需求。"
+      }
+    },
+    {
+      id: "major-02",
+      number: 2,
+      name: "女祭司",
+      nameEn: "The High Priestess",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "水",
+      symbol: "☽",
+      keywords: ["直觉", "神秘", "潜意识", "内在智慧"],
+      upright: {
+        general: "倾听内心深处的声音，答案就藏在你的潜意识中。现在不是行动的时候，而是静观和感受的时刻。",
+        love: "感情中需要倾听直觉的指引，表面之下有更深层的情感在流动。保持神秘感和独立性，会让关系更加深邃。",
+        career: "不要急于做决定，先收集更多信息再行动。你的直觉会告诉你哪些机会值得把握，耐心等待正确的时机。",
+        spiritual: "灵性觉知正在深化，潜意识中蕴含着丰富的智慧。通过梦境记录、冥想或独处来连接你的内在导师。"
+      },
+      reversed: {
+        general: "忽视了内心的直觉，被外在的噪音干扰了判断。或者过度沉浸在幻想中，脱离了现实。",
+        love: "压抑了真实的情感需求，或者在感情中过于被动和封闭。也可能有秘密被隐藏，导致信任危机。",
+        career: "忽略了重要的信号和暗示，可能做出不明智的职业选择。回归理性分析，同时也要注意那些微妙的预感。",
+        spiritual: "与内在智慧失去连接，被物质世界的纷扰遮蔽了灵性视野。重新建立冥想习惯，找回内心的宁静。"
+      }
+    },
+    {
+      id: "major-03",
+      number: 3,
+      name: "女皇",
+      nameEn: "The Empress",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "土",
+      symbol: "♀",
+      keywords: ["丰盛", "滋养", "创造力", "母性"],
+      upright: {
+        general: "丰盛与富足正在流向你的生活，享受当下的美好。用爱和关怀滋养自己和周围的人，创造力处于高峰期。",
+        love: "感情生活充满温暖和甜蜜，关系中充满了爱与被爱的能量。可能有怀孕或家庭扩展的喜讯，享受亲密关系的美好。",
+        career: "创意项目将迎来丰收，工作环境和谐舒适。适合发展与美、艺术、护理相关的事业，财务状况也在改善。",
+        spiritual: "与大地和自然的能量深度连接，感受生命的丰盈。通过接触自然、创作艺术来滋养灵魂，体会万物一体的和谐。"
+      },
+      reversed: {
+        general: "过度付出导致自身能量枯竭，或者陷入物质享受无法自拔。需要重新平衡给予和接受的关系。",
+        love: "在感情中过度依赖或控制对方，母性关怀变成了窒息。也可能忽视了自己的情感需求，一味迁就他人。",
+        career: "创造力受阻，工作缺乏激情和灵感。财务上可能出现过度消费的问题，需要重新审视收支平衡。",
+        spiritual: "与自然和身体的连接断裂，忽视了物质层面的需求。灵性成长不能脱离肉体存在，照顾好自己的身体也是修行。"
+      }
+    },
+    {
+      id: "major-04",
+      number: 4,
+      name: "皇帝",
+      nameEn: "The Emperor",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "火",
+      symbol: "♂",
+      keywords: ["权威", "结构", "稳定", "领导力"],
+      upright: {
+        general: "建立秩序和结构是当前的首要任务，用纪律和理性来管理你的生活。你有能力成为领导者，承担起责任。",
+        love: "感情中需要更多的稳定性和安全感，建立清晰的界限和承诺。可能遇到一位成熟稳重的伴侣，或关系进入更正式的阶段。",
+        career: "事业上展现出强大的领导力和组织能力，适合承担管理职责。通过系统化的方法推进目标，会获得权威人士的认可。",
+        spiritual: "通过纪律和结构来深化灵性修行，建立稳定的修行习惯。在混乱中找到秩序，用理性的框架支撑灵性探索。"
+      },
+      reversed: {
+        general: "控制欲过强或权力被滥用，僵化的规则压制了创造力。也可能是缺乏纪律导致生活失序，需要找回内在的力量。",
+        love: "在感情中过于专制或控制，不尊重对方的独立性。也可能是缺乏担当，逃避关系中的责任和承诺。",
+        career: "管理方式过于强硬引起下属不满，或者在工作中缺乏条理和计划。需要在权威和灵活之间找到平衡点。",
+        spiritual: "过度依赖外在的规则和教条，忽视了灵性的柔软面。或者完全缺乏修行的纪律，灵性成长停滞不前。"
+      }
+    },
+    {
+      id: "major-05",
+      number: 5,
+      name: "教皇",
+      nameEn: "The Hierophant",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "土",
+      symbol: "⛪",
+      keywords: ["传统", "教导", "信仰", "体制"],
+      upright: {
+        general: "遵循传统智慧和既定规则会带来好的结果。寻求导师的指导或投入系统化的学习，能获得深层的领悟。",
+        love: "感情朝着传统方向发展，可能涉及婚姻、订婚等正式承诺。在关系中尊重彼此的价值观和信仰体系是关键。",
+        career: "在传统机构或成熟体系中会获得发展机会。遵循行业规范和流程，向经验丰富的前辈学习是明智之举。",
+        spiritual: "通过正式的灵性传承或宗教体系来深化信仰。加入志同道合的修行团体，在集体智慧中获得个人成长。"
+      },
+      reversed: {
+        general: "对传统和权威产生质疑，渴望打破既定规则。也可能是固守过时的观念而拒绝与时俱进。",
+        love: "不满于传统的感情模式，想要探索更自由的关系形态。或者价值观的冲突正在动摇关系的根基。",
+        career: "对体制感到厌倦，想要走非传统的职业道路。可能与上级或权威人士产生冲突，需要找到自己的声音。",
+        spiritual: "对有组织的宗教或灵性团体产生怀疑，开始走向独立的灵性探索。打破教条的束缚，找到属于自己的真理。"
+      }
+    },
+    {
+      id: "major-06",
+      number: 6,
+      name: "恋人",
+      nameEn: "The Lovers",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "风",
+      symbol: "♡",
+      keywords: ["爱情", "选择", "和谐", "价值观"],
+      upright: {
+        general: "面临重要的人生选择，需要听从内心的声音做出决定。人际关系和谐美满，真诚的连接带来深层的满足。",
+        love: "真挚的爱情降临，灵魂层面的深度连接正在发生。关系中充满激情与和谐，彼此在对方身上看到了最好的自己。",
+        career: "工作中需要做出重要选择，跟随内心的热情而非仅考虑利益。与合作伙伴的关系融洽，团队协作带来佳绩。",
+        spiritual: "内在的二元对立正在走向统一，阴阳平衡带来深层的和谐。你正在学习如何在对立中找到合一。"
+      },
+      reversed: {
+        general: "面临两难抉择而犹豫不决，或者做出了与内心不一致的选择。人际关系中出现不和谐的音符。",
+        love: "感情中出现信任危机或价值观冲突，可能面临分手的考验。诱惑和不忠的问题需要正视和处理。",
+        career: "职业选择陷入迷茫，可能因为错误的决定而后悔。与同事或合作伙伴的关系出现裂痕，需要重新沟通。",
+        spiritual: "内在的冲突和分裂感加剧，失去了与真我的连接。重新审视你的价值观，找回内心的和谐统一。"
+      }
+    },
+    {
+      id: "major-07",
+      number: 7,
+      name: "战车",
+      nameEn: "The Chariot",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "水",
+      symbol: "⚡",
+      keywords: ["胜利", "意志", "决心", "前进"],
+      upright: {
+        general: "凭借坚定的意志和决心克服障碍，胜利就在前方。掌控好内心矛盾的力量，朝着目标全力冲刺。",
+        love: "在感情中展现出主动和坚定的态度，积极追求所爱之人。关系正在快速推进，但要注意不要忽视对方的节奏。",
+        career: "事业进入快速上升期，凭借实力和毅力取得显著成就。竞争中占据优势，适合推进重要项目或争取晋升。",
+        spiritual: "通过意志力和自律来驾驭内在的对立力量。你正在学习如何在前进中保持平衡，将挑战转化为成长的动力。"
+      },
+      reversed: {
+        general: "失去方向感或控制力，内心的矛盾力量互相拉扯。过度强势可能导致冲突，或者意志消沉无法前行。",
+        love: "在感情中过于霸道或急躁，忽略了对方的感受。也可能是缺乏勇气去争取想要的关系，被动等待。",
+        career: "项目推进受阻，可能因为方向错误或团队内部分歧。侵略性的策略适得其反，需要重新调整前进的方式。",
+        spiritual: "自我意志与灵性引导产生冲突，过度执着于控制结果。学习放手和信任，让生命之流自然展开。"
+      }
+    },
+    {
+      id: "major-08",
+      number: 8,
+      name: "力量",
+      nameEn: "Strength",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "火",
+      symbol: "∞",
+      keywords: ["勇气", "耐心", "内在力量", "温柔"],
+      upright: {
+        general: "用温柔而坚定的力量面对挑战，内在的勇气远比外在的强势更有效。耐心和同理心是你最强大的武器。",
+        love: "用理解和包容来化解感情中的矛盾，温柔的坚持比强硬的要求更能打动人心。关系在相互扶持中变得更加坚固。",
+        career: "面对工作压力保持沉着冷静，用智慧而非蛮力来解决问题。持之以恒的努力终将获得回报，展现你的韧性。",
+        spiritual: "学会驯服内心的恐惧和欲望，而非压制它们。真正的灵性力量来自对自身阴暗面的接纳和转化。"
+      },
+      reversed: {
+        general: "自我怀疑削弱了内在的力量，面对困难感到无力。或者过度压抑情绪导致内心积累了太多负面能量。",
+        love: "在感情中缺乏安全感，可能因为不自信而产生嫉妒或控制行为。也可能是长期隐忍导致关系失衡。",
+        career: "工作中的挫折打击了自信心，感到精疲力竭。过度劳累或情绪化的反应影响了专业表现，需要恢复内在的平衡。",
+        spiritual: "被内心的恐惧和焦虑所控制，失去了与内在力量的连接。通过自我关爱和接纳来重建灵性的基础。"
+      }
+    },
+    {
+      id: "major-09",
+      number: 9,
+      name: "隐士",
+      nameEn: "The Hermit",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "土",
+      symbol: "🔆",
+      keywords: ["内省", "独处", "智慧", "引导"],
+      upright: {
+        general: "现在是向内探索的时刻，独处和反思会带来深刻的领悟。远离喧嚣，在寂静中找到你一直寻找的答案。",
+        love: "感情中需要一些独处的空间来理清思绪，这不是疏远而是更深层连接的准备。单身者可能在独处中明白自己真正需要的伴侣类型。",
+        career: "适合深入研究和独立工作，不受外界干扰地专注于自己的专长。也可能意味着需要一位导师的指引来突破瓶颈。",
+        spiritual: "灵性修行进入深化阶段，通过冥想和独处获得内在的启示。你正在成为自己的灯塔，照亮前行的道路。"
+      },
+      reversed: {
+        general: "过度孤立导致与世界脱节，或者逃避独处和内省。需要在独处和社交之间找到健康的平衡。",
+        love: "在感情中过于封闭自己，拒绝他人的关心和亲近。也可能是害怕孤独而勉强维持不健康的关系。",
+        career: "与同事缺乏交流导致工作效率下降，或者拒绝他人的建议和帮助。过度独来独往可能错失重要的合作机会。",
+        spiritual: "灵性探索陷入孤芳自赏的陷阱，或者抗拒必要的内在功课。找到一个可以分享和交流的灵性社群是有益的。"
+      }
+    },
+    {
+      id: "major-10",
+      number: 10,
+      name: "命运之轮",
+      nameEn: "Wheel of Fortune",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "火",
+      symbol: "☸",
+      keywords: ["命运", "转折", "循环", "机遇"],
+      upright: {
+        general: "命运的齿轮正在转动，重大的转变即将来临。顺势而为，抓住时机的窗口，好运正在你这一边。",
+        love: "感情迎来转折点，可能是命中注定的相遇或关系的新阶段。相信缘分的安排，重要的人会在对的时间出现。",
+        career: "事业迎来意想不到的机遇和突破，命运之轮转向有利的方向。抓紧这波上升的势头，积极行动会带来丰厚回报。",
+        spiritual: "因果法则正在运作，过去种下的善因开始结果。理解生命的周期性，在变化中找到恒常的智慧。"
+      },
+      reversed: {
+        general: "运势进入低谷期，面临意料之外的挫折和变故。不要抗拒改变，低潮终会过去，保持信心等待转机。",
+        love: "感情遭遇波折或不可控的变化，可能是外在因素干扰了关系。这是考验彼此承诺的时刻，坚持就能度过难关。",
+        career: "工作中遇到突然的变故或不利的局势变化。不要做冲动的决定，等待风暴过去再重新规划方向。",
+        spiritual: "感觉命运在跟你作对，但这正是学习臣服和信任的功课。每一次低谷都是灵魂成长的必经之路。"
+      }
+    },
+    {
+      id: "major-11",
+      number: 11,
+      name: "正义",
+      nameEn: "Justice",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "风",
+      symbol: "⚖",
+      keywords: ["公正", "因果", "真相", "平衡"],
+      upright: {
+        general: "公正的裁决即将来临，真相会大白。你过去的行为和选择正在产生相应的结果，因果不虚。",
+        love: "感情中需要诚实和公平对待彼此，不平等的关系需要重新调整。法律相关的事务（如离婚协议）会得到公正的处理。",
+        career: "工作中的公平竞争会带来应得的回报，法律或合同事务进展顺利。做出负责任的决策，你的正直会得到认可。",
+        spiritual: "因果法则正在精确运作，审视自己过去的选择和行为。通过承担责任和接受后果来获得灵魂层面的成长。"
+      },
+      reversed: {
+        general: "不公正的对待或偏颇的判断正在发生，真相被掩盖。也可能是你在逃避自己应承担的责任和后果。",
+        love: "感情中存在不公平的对待或不诚实的行为，单方面的牺牲导致怨恨积累。需要正视关系中的不平衡。",
+        career: "工作中遭遇不公平的评价或待遇，法律纠纷可能不利。审视自己是否在逃避责任，同时也要为自己的权益抗争。",
+        spiritual: "拒绝接受因果法则的运作，将问题归咎于外在而不反省自身。真正的灵性正义始于对自己完全的诚实。"
+      }
+    },
+    {
+      id: "major-12",
+      number: 12,
+      name: "倒吊人",
+      nameEn: "The Hanged Man",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "水",
+      symbol: "✝",
+      keywords: ["牺牲", "等待", "换角度", "放手"],
+      upright: {
+        general: "暂停前进的脚步，用全新的角度看待当前的处境。有时候看似停滞的等待，实则是最深层的转变正在发生。",
+        love: "在感情中需要放下执念和控制欲，换一个角度理解对方。暂时的分离或等待可能带来更深层次的领悟。",
+        career: "项目可能暂时停滞，但这是重新思考策略的好时机。放弃一些短期利益可以换来长远的发展，学会以退为进。",
+        spiritual: "通过放手和臣服来获得灵性的觉醒，自我牺牲带来更高的觉知。从倒转的视角中看到了常人看不到的真相。"
+      },
+      reversed: {
+        general: "无意义的牺牲和拖延正在消耗你的能量。该行动时不要再等待，或者正在抗拒必要的放手。",
+        love: "在不健康的关系中做出了过多无谓的牺牲，或者固执地不肯改变自己的立场。是时候做出决断了。",
+        career: "拖延和犹豫导致错失机会，或者做出了不必要的妥协和让步。打破僵局需要果断的行动而非继续等待。",
+        spiritual: "灵性探索中的停滞让你感到焦虑和不安，抗拒放手反而加深了困境。接受当下的状态本身就是一种修行。"
+      }
+    },
+    {
+      id: "major-13",
+      number: 13,
+      name: "死神",
+      nameEn: "Death",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "水",
+      symbol: "☠",
+      keywords: ["结束", "转变", "重生", "告别"],
+      upright: {
+        general: "一个重要的阶段正在结束，为新的开始腾出空间。不要抗拒这个必然的转变，死亡之后必有重生。",
+        love: "一段感情可能走到尽头，或者关系正在经历根本性的转变。放下不再服务于你的情感模式，为真爱的到来做准备。",
+        career: "旧的工作模式或职业身份正在瓦解，这是职业转型的信号。勇敢地关上一扇门，新的可能性才会出现。",
+        spiritual: "旧的自我正在死去，灵魂准备迎接重生。这是深层蜕变的时刻，放下过去的身份认同，拥抱全新的自己。"
+      },
+      reversed: {
+        general: "抗拒必然的结束和改变，紧握已经不再有生命力的事物。拖延只会让痛苦延长，学会放手才能获得新生。",
+        love: "不愿放手已经结束的感情，或者害怕关系中必要的改变。执着于过去会阻碍新恋情的到来。",
+        career: "拒绝接受职业上的变化，死守没有发展前景的位置。恐惧和惯性让你错过了转型的最佳时机。",
+        spiritual: "灵性转化被恐惧所阻碍，紧抓旧有的信念系统不放。信任蜕变的过程，在黑暗中寻找黎明的光芒。"
+      }
+    },
+    {
+      id: "major-14",
+      number: 14,
+      name: "节制",
+      nameEn: "Temperance",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "火",
+      symbol: "△",
+      keywords: ["平衡", "调和", "耐心", "中庸"],
+      upright: {
+        general: "在各种对立的力量之间找到完美的平衡，中庸之道是当前最好的策略。耐心和适度会带来长期的和谐。",
+        love: "感情进入平稳和谐的阶段，双方在相处中找到了舒适的节奏。通过相互妥协和调适，关系变得更加成熟稳固。",
+        career: "工作与生活的平衡正在改善，团队协作顺畅无阻。适度的努力和耐心的等待会带来稳定的进步和成果。",
+        spiritual: "灵性与物质生活的整合正在发生，找到了内在的和谐与宁静。练习中道，在极端之间找到属于你的平衡点。"
+      },
+      reversed: {
+        general: "生活严重失衡，走向某个极端而忽视了其他方面。缺乏耐心和节制，导致不和谐的状况加剧。",
+        love: "感情中缺乏妥协和理解，双方各执一词无法调和。过度沉溺或过度冷淡都会伤害关系的平衡。",
+        career: "工作节奏混乱，效率低下或过度劳累。急功近利的态度适得其反，需要重新调整策略和心态。",
+        spiritual: "灵性修行走向极端，要么过于苦行要么完全放纵。回归中道，真正的修行存在于日常生活的每一刻。"
+      }
+    },
+    {
+      id: "major-15",
+      number: 15,
+      name: "恶魔",
+      nameEn: "The Devil",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "土",
+      symbol: "♦",
+      keywords: ["束缚", "诱惑", "执着", "阴影"],
+      upright: {
+        general: "被欲望、恐惧或不健康的模式所束缚，但链条其实是可以挣脱的。正视你的阴影面，才能从中解放自己。",
+        love: "感情中可能存在不健康的依赖或控制关系，物质和肉体的诱惑蒙蔽了真爱。审视这段关系是否在限制你的成长。",
+        career: "被金钱或地位的诱惑驱使，为了物质利益牺牲了更重要的东西。也可能陷入了有害的工作环境却无法脱身。",
+        spiritual: "物质执着和恐惧阻碍了灵性觉醒，被自我设限的信念所困。面对内心的阴影，才能真正获得自由。"
+      },
+      reversed: {
+        general: "开始从束缚和成瘾中解脱出来，重新获得自由和主导权。打破不健康的模式需要勇气，但你已经准备好了。",
+        love: "正在从不健康的感情模式中觉醒，有勇气离开有害的关系。或者双方正在努力克服关系中的问题走向健康。",
+        career: "从让你感到束缚的工作中解放出来，不再为金钱牺牲自由。新的职业选择更符合你的价值观和内心需求。",
+        spiritual: "灵性层面的觉醒正在发生，过去的恐惧和执着开始瓦解。你正在学习如何与阴影面和平共处而非被它控制。"
+      }
+    },
+    {
+      id: "major-16",
+      number: 16,
+      name: "塔",
+      nameEn: "The Tower",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "火",
+      symbol: "↯",
+      keywords: ["剧变", "崩塌", "觉醒", "解放"],
+      upright: {
+        general: "突如其来的剧变将摧毁建立在虚假基础上的一切。虽然过程痛苦，但这是为真正的重建清除障碍。",
+        love: "感情遭遇突然的危机或震荡，长期隐藏的问题终于爆发。这场风暴虽然猛烈，但能清除关系中的虚伪和不真实。",
+        career: "工作中发生突变——可能是裁员、公司危机或项目失败。虽然令人措手不及，但这也是重新定义职业方向的契机。",
+        spiritual: "旧有的世界观和信念体系被彻底颠覆，这是强迫性的灵性觉醒。在废墟中，你将看到一直被遮蔽的真相。"
+      },
+      reversed: {
+        general: "在灾难边缘提前预警，或者正在缓慢恢复中。也可能是恐惧即将到来的改变而拼命维持摇摇欲坠的现状。",
+        love: "感情中的危机可能被暂时压制但并未解决，定时炸弹仍在滴答作响。或者正在从情感创伤中缓慢恢复。",
+        career: "勉强维持一个已经不可持续的职业状态，或者从重大职业挫折中开始重建。不要害怕面对现实。",
+        spiritual: "抗拒必要的灵性危机和觉醒，宁愿活在熟悉的幻象中。或者正在整合一次深刻转变后的领悟。"
+      }
+    },
+    {
+      id: "major-17",
+      number: 17,
+      name: "星星",
+      nameEn: "The Star",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "风",
+      symbol: "☆",
+      keywords: ["希望", "灵感", "疗愈", "信念"],
+      upright: {
+        general: "经历黑暗之后，希望之星正在升起。这是疗愈和恢复的时期，相信宇宙会为你指引方向。",
+        love: "感情充满希望和美好的期许，一段纯净而治愈的关系正在形成。开放你的心，让爱自然流动。",
+        career: "职业前景充满希望，灵感和创意源源不断。保持乐观的心态去追求理想的工作，宇宙正在支持你的愿望实现。",
+        spiritual: "灵性疗愈正在深层发生，与宇宙能量的连接变得更加清晰。你是被引导的，保持信心和开放的心态继续前行。"
+      },
+      reversed: {
+        general: "失去了希望和信心，感到迷失和绝望。但请记住，星星仍在那里，只是被乌云暂时遮蔽了。",
+        love: "对爱情失去信心，过去的伤害让你不敢再次敞开心扉。或者对感情抱有不切实际的幻想而忽略了现实。",
+        career: "对职业前途感到悲观失望，缺乏前进的动力和方向。重新连接你最初的热情和梦想，找回工作的意义。",
+        spiritual: "灵性上的空虚和迷失，感觉与宇宙断开了连接。回到最基础的修行方法，耐心等待灵感之光重新照亮你。"
+      }
+    },
+    {
+      id: "major-18",
+      number: 18,
+      name: "月亮",
+      nameEn: "The Moon",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "水",
+      symbol: "☾",
+      keywords: ["幻象", "恐惧", "潜意识", "迷惑"],
+      upright: {
+        general: "事情并非表面看到的那样，幻象和混乱正在迷惑你的判断。信任直觉，穿越恐惧的迷雾去寻找真相。",
+        love: "感情中存在误解或不确定性，对方可能有所隐瞒。不要被恐惧和猜疑控制，但也要注意倾听直觉的警告。",
+        career: "工作中的情况不够明朗，可能存在隐藏的信息或欺骗。暂时不要做重大决策，等到迷雾散去再行动。",
+        spiritual: "潜意识正在显现强大的能量，梦境和直觉特别活跃。穿越内心的恐惧和幻象，你将到达更深层的觉知。"
+      },
+      reversed: {
+        general: "迷雾正在散去，真相逐渐清晰。恐惧和焦虑开始消退，理性重新回归，或者终于识破了一直困扰你的幻象。",
+        love: "感情中的误解正在澄清，隐藏的真相浮出水面。或者仍然被恐惧和不安全感所控制，需要勇敢面对内心的阴影。",
+        career: "工作中的不确定因素正在明朗化，之前的困惑找到了答案。保持理性和冷静，不要被情绪左右判断。",
+        spiritual: "在灵性迷雾中找到了方向，或者需要区分真实的直觉和恐惧制造的幻象。加强辨识力是当前的修行重点。"
+      }
+    },
+    {
+      id: "major-19",
+      number: 19,
+      name: "太阳",
+      nameEn: "The Sun",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "火",
+      symbol: "☀",
+      keywords: ["光明", "快乐", "成功", "活力"],
+      upright: {
+        general: "光明和快乐充满你的生活，一切都朝着积极的方向发展。尽情享受这段美好的时光，你值得拥有这份幸福。",
+        love: "感情生活阳光灿烂，充满了欢乐和温暖。关系透明而真诚，可能有好消息传来——订婚、婚礼或新生命的到来。",
+        career: "事业处于巅峰状态，成就得到广泛认可。自信和热情是你最大的优势，大胆展示自己的才华会带来更多机会。",
+        spiritual: "内在光芒照亮一切阴暗角落，体验到深层的喜悦和满足。你正在活出真实的自我，这就是最高的灵性表达。"
+      },
+      reversed: {
+        general: "快乐和成功感减弱，可能过于乐观而忽视了潜在的问题。或者内心的光芒被暂时遮蔽，需要重新找回自信。",
+        love: "感情中的快乐减退，可能因为过高的期望导致失望。保持真实和透明的沟通，不要让小问题遮蔽了爱的光芒。",
+        career: "工作中的成就感下降，可能对当前的方向产生怀疑。重新连接你的热情和初心，找回工作中的乐趣和意义。",
+        spiritual: "灵性的喜悦被遮蔽，可能在比较中失去了对自身光芒的信心。回归内在的本真，你的光芒不需要外界的认可。"
+      }
+    },
+    {
+      id: "major-20",
+      number: 20,
+      name: "审判",
+      nameEn: "Judgement",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "火",
+      symbol: "♪",
+      keywords: ["觉醒", "召唤", "重生", "评判"],
+      upright: {
+        general: "一个重要的觉醒时刻来临，过去的经历终于揭示了更高的目的。响应内心的召唤，你正在迎来灵魂层面的重生。",
+        love: "感情关系迎来重要的审视和决断时刻，过去的恩怨需要被原谅和释放。一段新的感情篇章正在开启。",
+        career: "职业生涯面临重大的评估和转折，过去的努力和积累终于得到公正的评判。听从内心的召唤去追求真正的使命。",
+        spiritual: "灵魂的召唤越来越清晰，你正在觉醒到更高的生命目的。通过回顾和反思过去，整合所有经验走向全新的存在状态。"
+      },
+      reversed: {
+        general: "忽视了内心的召唤，拒绝做出必要的改变和决断。自我批判过于严厉，或者害怕被他人评判而不敢行动。",
+        love: "无法放下对过去感情的执念或怨恨，阻碍了新关系的发展。也可能是在关系中过于苛求自己或对方。",
+        career: "对自己的职业道路感到迷茫，无法做出关键的职业决策。过多的犹豫和自我怀疑阻碍了前进的步伐。",
+        spiritual: "灵性觉醒被自我怀疑和恐惧所阻碍，无法听到灵魂的声音。放下对过去的执着，勇敢地回应生命的召唤。"
+      }
+    },
+    {
+      id: "major-21",
+      number: 21,
+      name: "世界",
+      nameEn: "The World",
+      arcana: "major",
+      suit: null,
+      suitCn: null,
+      element: "土",
+      symbol: "◎",
+      keywords: ["完成", "圆满", "整合", "成就"],
+      upright: {
+        general: "一个重要的生命周期圆满完成，你达到了预定的目标。享受这份成就感和完整感，同时准备迎接下一段旅程。",
+        love: "感情关系达到和谐圆满的状态，双方在一起感到完整和满足。可能是重要的里程碑——婚礼、周年纪念或关系的升华。",
+        career: "事业上达成了重要的里程碑，努力得到了全面的回报。项目圆满完成，可能获得奖励、晋升或国际性的机遇。",
+        spiritual: "灵性旅程的一个阶段圆满完成，达到了整合与合一的境界。你已经将所有的经验和智慧融为一体，准备好开启新的进化。"
+      },
+      reversed: {
+        general: "接近完成却在最后关头停滞，或者虽然达到目标但感到空虚。反思是否有未完成的功课需要补上。",
+        love: "感情缺乏完整感和满足感，可能是因为未解决的问题阻碍了关系的深化。也可能是害怕承诺而拒绝进入更深层的连接。",
+        career: "项目接近尾声却迟迟无法收尾，或者达到目标后感到迷茫。重新定义成功的意义，为下一阶段做好准备。",
+        spiritual: "灵性成长的某个阶段尚未完成，急于跳到下一阶段只会让基础不稳。耐心地完成当前的功课，圆满自然到来。"
+      }
+    }
+  ],
+  minorArcana: {
+    wands: [
+      {
+        id: "wands-01",
+        number: 1,
+        name: "权杖一",
+        nameEn: "Ace of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["灵感", "新机遇", "潜力", "创造力"],
+        upright: {
+          general: "一股全新的创造能量正在涌入你的生活，充满灵感和可能性。抓住这个火花，大胆行动去实现你的愿景。",
+          love: "一段充满激情的新恋情即将开始，或现有关系重燃热情。主动表达你的心意，爱的火焰正等待被点燃。",
+          career: "令人兴奋的新项目或事业机会出现，创造力和行动力处于巅峰。这是开始新事业或启动新计划的绝佳时机。",
+          spiritual: "灵性生活注入新的活力和启发，感受到强烈的使命召唤。跟随内心的热情去探索新的灵性实践。"
+        },
+        reversed: {
+          general: "创造力和热情被压制，好的想法缺乏执行力。也可能是方向不明确导致能量分散，需要聚焦。",
+          love: "感情中的激情消退或新恋情迟迟未能展开。可能是时机不对或缺乏勇气迈出第一步。",
+          career: "有好的创意却无法付诸实践，项目启动困难或缺乏资源支持。重新评估方向，找到真正值得投入的目标。",
+          spiritual: "灵性热情减退，修行变得枯燥乏味。寻找新的灵感来源，不要强迫自己保持不再有活力的修行方式。"
+        }
+      },
+      {
+        id: "wands-02",
+        number: 2,
+        name: "权杖二",
+        nameEn: "Two of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["规划", "远见", "决策", "探索"],
+        upright: {
+          general: "站在新的高度审视未来的可能性，制定长远的计划。你掌握着主导权，现在需要在不同的道路之间做出选择。",
+          love: "对感情的未来有清晰的愿景，正在规划两人共同的方向。可能面临是否要让关系更进一步的选择。",
+          career: "事业发展到了需要制定更大战略的阶段，考虑扩展或转型。拓宽视野，不要局限于当前的成就。",
+          spiritual: "灵性道路上看到了更广阔的可能性，准备探索新的领域。站在更高的视角审视自己的成长方向。"
+        },
+        reversed: {
+          general: "缺乏规划和远见，或者因为选择太多而犹豫不决。安于现状的舒适感阻碍了你迈向更大的可能。",
+          love: "对感情的方向缺乏规划，或者害怕做出承诺。可能因为犹豫不决而错失深化关系的机会。",
+          career: "职业规划混乱或缺乏长远目标，害怕走出舒适区。需要克服对未知的恐惧，勇敢地做出战略选择。",
+          spiritual: "灵性发展缺乏方向感，不知道下一步该往哪里走。回到最吸引你的修行方式，重新建立清晰的目标。"
+        }
+      },
+      {
+        id: "wands-03",
+        number: 3,
+        name: "权杖三",
+        nameEn: "Three of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["拓展", "前瞻", "进步", "合作"],
+        upright: {
+          general: "前期的努力开始显现成果，视野不断拓展。机遇正从远方到来，保持开放的心态迎接更大的发展。",
+          love: "感情正在向更稳定的方向发展，双方对未来有共同的期待。异地恋或跨文化的恋情有积极的进展。",
+          career: "事业扩展到新的领域或市场，海外发展或跨部门合作带来成果。你的眼光得到了验证，继续保持前瞻性。",
+          spiritual: "灵性视野不断扩大，开始理解更宏观的宇宙图景。向不同文化和传统的灵性智慧学习会带来深层的领悟。"
+        },
+        reversed: {
+          general: "扩展计划遭遇挫折或延误，预期的结果迟迟没有到来。不要放弃，重新评估策略并保持耐心。",
+          love: "感情的发展没有达到预期，距离或沟通问题困扰着关系。需要更多的耐心和实际的行动来推进关系。",
+          career: "商业计划未能如期实现，海外或跨领域的拓展遇到障碍。退回重新调整策略，不要盲目扩张。",
+          spiritual: "灵性成长遇到了瓶颈，之前的方向可能需要调整。不要气馁，每一段弯路都会带来独特的智慧。"
+        }
+      },
+      {
+        id: "wands-04",
+        number: 4,
+        name: "权杖四",
+        nameEn: "Four of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["庆祝", "和谐", "安居", "里程碑"],
+        upright: {
+          general: "值得庆祝的时刻到来，一个重要的里程碑已经达成。享受与亲朋好友共度的欢乐时光，这是丰收的季节。",
+          love: "关系迎来欢庆的时刻——订婚、结婚、搬家或其他值得纪念的事件。感情稳定幸福，家庭生活和谐美满。",
+          career: "工作取得阶段性成果，团队凝聚力增强。可能迎来升职加薪、项目完成或公司庆典，好好犒赏自己。",
+          spiritual: "灵性道路上达到了一个值得庆贺的节点，感到内心的安定和归属。与灵性社群的连接带来温暖和支持。"
+        },
+        reversed: {
+          general: "庆祝被延迟或取消，家庭或社交中出现紧张的气氛。内心缺乏安定感，可能搬家或环境发生不愉快的变化。",
+          love: "感情中的计划受阻，婚礼或重要活动可能推迟。家庭氛围不够和谐，需要共同努力改善相处模式。",
+          career: "团队内部不够团结，工作成果未能得到应有的认可。完成了任务却没有成就感，反思工作的意义和目标。",
+          spiritual: "在灵性道路上感到无根的漂泊感，缺乏稳定的修行环境。重新建立让你感到安全和支持的灵性基础。"
+        }
+      },
+      {
+        id: "wands-05",
+        number: 5,
+        name: "权杖五",
+        nameEn: "Five of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["竞争", "冲突", "挑战", "磨练"],
+        upright: {
+          general: "面临竞争和冲突的局面，多方力量在角逐。虽然过程紧张，但竞争也是成长的催化剂，展示你的实力。",
+          love: "感情中出现争执和摩擦，双方各持己见难以妥协。将冲突视为深化了解的机会，而非关系破裂的信号。",
+          career: "工作中面临激烈的竞争或团队内部的分歧。在竞争中保持正当手段，冲突最终会推动更好的解决方案出现。",
+          spiritual: "内心不同的信念在交战，灵性成长伴随着内在的冲突。这些挣扎是成长的必要过程，不要回避。"
+        },
+        reversed: {
+          general: "冲突开始缓和，或者你选择退出无意义的争斗。也可能是将冲突内化，表面平静实则内心翻涌。",
+          love: "感情中的争执逐渐平息，双方找到了和解的方式。或者逃避冲突导致问题被掩盖而未真正解决。",
+          career: "工作中的竞争压力减轻，团队开始走向协作。注意不要为了避免冲突而放弃自己的立场和主张。",
+          spiritual: "内在的冲突正在整合，不同的信念开始找到共存的方式。学会在多元中保持统一的中心。"
+        }
+      },
+      {
+        id: "wands-06",
+        number: 6,
+        name: "权杖六",
+        nameEn: "Six of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["胜利", "荣耀", "认可", "自信"],
+        upright: {
+          general: "经过努力终于获得了胜利和认可，荣耀归于你。享受这个被公众肯定的时刻，你的领导力和才华得到了证明。",
+          love: "在感情中获得了对方和周围人的认可与赞赏。你在关系中展现出的品质让人敬佩，恋情得到亲友的祝福。",
+          career: "工作上取得令人瞩目的成就，获得晋升或公开表彰。你的专业能力得到同事和上级的高度认可。",
+          spiritual: "灵性修行得到了可见的成果和他人的肯定，成为了身边人的榜样。保持谦逊，真正的胜利是内在的觉醒。"
+        },
+        reversed: {
+          general: "付出了努力却未能获得应有的认可，或者胜利后变得自大傲慢。小心名声带来的虚荣心，保持脚踏实地。",
+          love: "在感情中渴望被认可和赞美，却感觉不被重视。也可能因为自负而疏远了伴侣，需要放下身段。",
+          career: "工作成果未获认可或被他人抢功，对现有成就感到不满足。检查是否因骄傲自满而影响了与同事的关系。",
+          spiritual: "灵性上的骄傲或对认可的渴望偏离了修行的初衷。回归内心，不要为了外在的赞美而修行。"
+        }
+      },
+      {
+        id: "wands-07",
+        number: 7,
+        name: "权杖七",
+        nameEn: "Seven of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["防守", "坚持", "勇气", "立场"],
+        upright: {
+          general: "面对来自多方的挑战和压力，你需要坚守自己的立场。虽然局面不利，但你有能力捍卫自己的位置和信念。",
+          love: "感情受到外界的质疑或反对，需要勇敢地守护你们的关系。坚持你对爱情的信念，不要被他人的意见动摇。",
+          career: "在职场中面临竞争者的挑战或同事的质疑，需要捍卫你的业绩和地位。坚持专业立场，用实力证明自己。",
+          spiritual: "灵性信念受到外界的质疑或挑战，坚定地站稳你的立场。在逆境中保持信念，这正是考验你内在力量的时刻。"
+        },
+        reversed: {
+          general: "不堪重压开始退让，或者为不值得的事物过度消耗自己。审视你在坚守的是否真的值得，适时放手也是智慧。",
+          love: "在感情中感到疲于应对外界压力，开始动摇对关系的信心。评估这段关系是否值得继续争取，量力而行。",
+          career: "工作中的压力让你感到不堪重负，想要放弃或退缩。如果这场战斗不值得打，及时转换策略也不是失败。",
+          spiritual: "灵性道路上感到孤军奋战，质疑自己的信念是否正确。在坚持和放手之间找到平衡，不是所有的战斗都需要去打。"
+        }
+      },
+      {
+        id: "wands-08",
+        number: 8,
+        name: "权杖八",
+        nameEn: "Eight of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["迅速", "行动", "进展", "消息"],
+        upright: {
+          general: "事情正在快速推进，停滞的局面终于打开了。好消息即将到来，抓住这波加速的能量迅速行动。",
+          love: "感情发展速度加快，可能是突然的表白、快速升温的关系或期待已久的消息到来。享受这段激动人心的进展。",
+          career: "工作节奏明显加快，多个项目同时推进。出差、旅行或远程合作带来新的机遇，保持高效率跟上这股势头。",
+          spiritual: "灵性领悟突然涌现，之前不理解的道理一下子通透了。趁着这股灵感的风潮，将觉知付诸实践。"
+        },
+        reversed: {
+          general: "事情的进展被延误或遇到阻碍，计划可能需要推迟。也可能是节奏太快导致失控和混乱。",
+          love: "感情进展停滞或好消息迟迟未到，等待的焦虑越来越强烈。也可能关系推进太快让人感到不安。",
+          career: "项目延期或计划受阻，原本顺利的进展突然停滞。检查是否有遗漏的细节阻碍了前进。",
+          spiritual: "灵性成长的节奏放缓，之前的快速进步进入了整合期。耐心等待，消化已经获得的领悟。"
+        }
+      },
+      {
+        id: "wands-09",
+        number: 9,
+        name: "权杖九",
+        nameEn: "Nine of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["坚韧", "警觉", "毅力", "疲惫"],
+        upright: {
+          general: "虽然身心疲惫，但你已经走了这么远，不要在最后关头放弃。保持警觉和韧性，胜利就在坚持的终点。",
+          love: "在感情中经历了许多考验和伤害，但依然没有放弃对爱的信念。你的坚韧让关系得以延续，最后的考验即将过去。",
+          career: "工作中面临持续的压力和挑战，身心俱疲但不能放弃。你已经积累了丰富的经验和韧性，最后的冲刺需要你的全力以赴。",
+          spiritual: "灵性修行中的考验让你感到疲惫和怀疑，但这正是黎明前最黑暗的时刻。坚持下去，突破就在眼前。"
+        },
+        reversed: {
+          general: "疲惫到了极限，可能需要暂时休息恢复元气。过度的戒备心让你无法放松，或者因为太累而想要放弃。",
+          love: "在感情中被伤害太多次，防御心过重无法信任新的恋情。也可能因为疲惫而不再愿意为关系付出努力。",
+          career: "工作倦怠严重，身心都需要休息。持续的高压状态让你变得偏执和多疑，适当地放手和休息是必要的。",
+          spiritual: "灵性修行中的长期坚持让你疲惫不堪，质疑一切是否值得。允许自己休息，恢复后再继续前行。"
+        }
+      },
+      {
+        id: "wands-10",
+        number: 10,
+        name: "权杖十",
+        nameEn: "Ten of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["重负", "责任", "过度", "压力"],
+        upright: {
+          general: "肩上的重担让你难以喘息，承担了太多责任和义务。虽然终点就在前方，但你需要学会分担和放下一些不必要的负担。",
+          love: "在感情中承担了过多的责任，一个人扛起了关系中的所有问题。需要和伴侣沟通，让对方也分担一部分重量。",
+          career: "工作量已经超出承受范围，过度的责任感让你无法拒绝额外的任务。学会委派和说不是当务之急。",
+          spiritual: "灵性修行变成了一种负担而非滋养，过多的灵性义务压得你喘不过气。放下那些不再轻盈的修行方式。"
+        },
+        reversed: {
+          general: "开始学会放下不必要的负担，或者在重压下终于崩溃。这是一个重新评估优先级的信号，只保留真正重要的事。",
+          love: "在感情中学会放下控制和过度负责的模式，让关系变得更加轻松。或者不堪重负选择离开一段消耗性的关系。",
+          career: "工作中的压力终于有所缓解，或者因为过劳而被迫停下来。重新分配工作量，学会高效而非拼命。",
+          spiritual: "放下灵性修行中过多的束缚和义务，回归简单和本真。减少不是放弃，而是为了更好地前行。"
+        }
+      },
+      {
+        id: "wands-11",
+        number: 11,
+        name: "权杖侍从",
+        nameEn: "Page of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["热情", "冒险", "探索", "消息"],
+        upright: {
+          general: "一个充满热情的新开始即将到来，带着年轻人的好奇心和勇气去探索世界。可能收到令人兴奋的消息或邀请。",
+          love: "一段新鲜有趣的恋情萌芽，或者感情中注入了新的活力和热情。像初次坠入爱河一样保持那份好奇和真诚。",
+          career: "新的职业机遇或学习机会出现，带着初学者的热情全身心投入。你的创意和活力会给工作带来新气象。",
+          spiritual: "灵性探索的热情被点燃，对新的修行方式充满好奇。以开放和玩乐的心态去体验不同的灵性传统。"
+        },
+        reversed: {
+          general: "热情无处释放或行动缺乏方向，也可能收到令人失望的消息。需要为你的能量找到正确的出口。",
+          love: "感情中缺乏新鲜感或冲动行事导致问题。可能因为过于自我而忽视了对方的感受，需要更加成熟地对待感情。",
+          career: "工作缺乏热情或新想法迟迟无法落地。也可能因为冲动而做出不理智的职业选择，三思而后行。",
+          spiritual: "对灵性修行三分钟热度，缺乏持续的探索动力。找到真正吸引你的修行方式并坚持下去。"
+        }
+      },
+      {
+        id: "wands-12",
+        number: 12,
+        name: "权杖骑士",
+        nameEn: "Knight of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["冲劲", "冒险", "激情", "行动"],
+        upright: {
+          general: "充满激情和冒险精神，大胆地朝着目标冲锋。行动力极强的时期，趁热打铁不要犹豫，但也要注意不要盲目冲动。",
+          love: "一段充满激情和冒险的恋情到来，或者在感情中展现出强烈的追求欲望。这段关系充满刺激和活力。",
+          career: "以强大的行动力和热情推进事业，敢于冒险尝试新的方向。适合创业、转行或开拓新市场的行动期。",
+          spiritual: "灵性道路上充满激情和冲劲，渴望快速突破和成长。将这份热情转化为持续的行动，而非一时的冲动。"
+        },
+        reversed: {
+          general: "冲动鲁莽导致不良后果，热情消退变得浮躁不安。过度的冒险精神需要被理性平衡。",
+          love: "感情中过于急躁或三心二意，追求刺激而忽视稳定性。也可能因为害怕束缚而抗拒深入的情感承诺。",
+          career: "工作中的冲动决策导致失误，项目虎头蛇尾缺乏持续力。需要更多的耐心和规划，而非仅凭一腔热血。",
+          spiritual: "灵性修行缺乏耐心和深度，频繁跳换不同的方向。真正的突破需要在一条路上深入，而非四处游荡。"
+        }
+      },
+      {
+        id: "wands-13",
+        number: 13,
+        name: "权杖王后",
+        nameEn: "Queen of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["自信", "魅力", "独立", "温暖"],
+        upright: {
+          general: "展现出强大的个人魅力和自信，周围的人都被你的能量所吸引。以温暖而坚定的姿态引领生活，活出你的光芒。",
+          love: "在感情中展现出迷人的魅力和热情，吸引力处于巅峰。关系中保持独立自主的同时给予对方温暖和支持。",
+          career: "以自信和创造力在职场中发光发热，领导能力和社交魅力并存。适合需要展示个人魅力的工作场合。",
+          spiritual: "灵性能量充沛而平衡，既热情又内敛。你的修行成果自然散发出来，不需要刻意展示就能影响身边的人。"
+        },
+        reversed: {
+          general: "自信变成傲慢或控制欲，过度关注自我形象而忽视他人感受。也可能是自信心下降，失去了往日的光彩。",
+          love: "在感情中过于强势或嫉妒心太重，让对方感到压迫。也可能是缺乏安全感导致过度依赖外在的赞美。",
+          career: "职场中的自信被削弱，或因过于霸道而引起同事的不满。在展现能力和尊重他人之间找到平衡。",
+          spiritual: "灵性上的骄傲或嫉妒心阻碍了成长，比较心让修行失去本心。回归内在的平和，真正的力量不需要证明。"
+        }
+      },
+      {
+        id: "wands-14",
+        number: 14,
+        name: "权杖国王",
+        nameEn: "King of Wands",
+        arcana: "minor",
+        suit: "wands",
+        suitCn: "权杖",
+        element: "火",
+        symbol: "🔥",
+        keywords: ["领袖", "远见", "魄力", "掌控"],
+        upright: {
+          general: "以强大的领导力和远见卓识掌控全局，你的决断力和魄力得到众人敬佩。大胆地去实现你的宏伟愿景。",
+          love: "在感情中展现出成熟的魅力和担当，伴侣对你充满信任和崇拜。以慷慨和真诚的态度经营关系，爱情稳固而有激情。",
+          career: "以企业家的魄力和领导者的风范推动事业发展，决策果断且富有远见。适合担任领导角色或开创自己的事业。",
+          spiritual: "灵性修行达到了较高的成熟度，能够以自信和智慧引导他人。你的灵性力量是稳定而强大的。"
+        },
+        reversed: {
+          general: "领导风格变得专制或独断，过度追求权力和控制。也可能是缺乏魄力无法做出果断的决定。",
+          love: "在感情中过于独裁或缺乏情感表达，高高在上的态度让伴侣感到距离感。学会在力量中保持柔软和温度。",
+          career: "管理方式过于粗暴或决策出现重大失误，自以为是的态度导致团队离心。反思你的领导方式是否真正有效。",
+          spiritual: "灵性权威被滥用或用于控制他人，自以为比别人开悟。真正的灵性领袖是服务者而非统治者。"
+        }
+      }
+    ],
+    cups: [
+      {
+        id: "cups-01",
+        number: 1,
+        name: "圣杯一",
+        nameEn: "Ace of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["爱", "情感", "直觉", "新感情"],
+        upright: {
+          general: "情感的源泉正在涌出，爱和幸福充满你的内心。敞开心扉去接受和给予爱，一段新的情感体验即将开始。",
+          love: "新的恋情即将降临或现有感情进入甜蜜期，内心充满了爱的能量。这是表白或加深感情连接的绝佳时机。",
+          career: "工作中注入了情感和创意的活水，对事业充满热情和灵感。适合从事与情感、艺术相关的工作。",
+          spiritual: "情感层面的灵性觉醒正在发生，内心充满了无条件的爱和慈悲。打开心轮，让爱的能量自由流动。"
+        },
+        reversed: {
+          general: "情感被压抑或封闭，难以表达和接受爱。内心的空虚需要被正视，不要逃避真实的情感需求。",
+          love: "新恋情迟迟未到或情感表达受阻，可能因为过去的伤害而封闭了心灵。学会慢慢打开自己，重新信任爱。",
+          career: "工作中缺乏情感投入和创造力，对事业感到麻木和无趣。重新找回工作中让你感动的元素。",
+          spiritual: "与情感和直觉的连接断裂，灵性生活变得干枯。通过自我关爱和情感疗愈来恢复心灵的活力。"
+        }
+      },
+      {
+        id: "cups-02",
+        number: 2,
+        name: "圣杯二",
+        nameEn: "Two of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["结合", "伙伴", "互相吸引", "平等"],
+        upright: {
+          general: "两颗心的相遇和结合，建立在平等和互相尊重基础上的关系正在形成。无论爱情还是友情，这是一段美好的连接。",
+          love: "一段基于深层灵魂共鸣的感情出现，双方平等而真诚地互相给予。可能是命中注定的相遇或关系进入更亲密的阶段。",
+          career: "工作中建立了有益的合作关系或找到了志同道合的伙伴。双方的能力互补，合作会带来显著的成果。",
+          spiritual: "内在的对立面正在走向和解与统一，感受到与他人深层的灵性连接。通过关系来认识自己，在镜像中看到真相。"
+        },
+        reversed: {
+          general: "关系中出现不平衡或误解，双方之间的连接变得脆弱。需要重新沟通和调整彼此的期望。",
+          love: "感情中出现裂痕或分歧，之前的和谐被打破。也可能是一段不平等的关系让你感到不舒适，需要勇敢表达需求。",
+          career: "合作关系出现问题，与伙伴的理念产生分歧。在利益和信任之间找到平衡，必要时重新评估合作的可行性。",
+          spiritual: "与他人的灵性连接变得浅表或失去平衡。审视你在关系中的能量付出，确保给予和接受是对等的。"
+        }
+      },
+      {
+        id: "cups-03",
+        number: 3,
+        name: "圣杯三",
+        nameEn: "Three of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["欢聚", "友谊", "庆祝", "社群"],
+        upright: {
+          general: "欢聚和庆祝的时刻到来，与朋友和社群分享喜悦。友谊的力量是你的重要支持，享受与他人在一起的美好时光。",
+          love: "社交活动中可能遇到心仪的对象，或者与朋友的聚会加深了感情。三角关系的可能性需要留意，保持忠诚。",
+          career: "团队合作带来优异的成果，工作中充满欢乐的氛围。社交网络为你带来新的机遇和资源，积极参与行业活动。",
+          spiritual: "在灵性社群中获得归属感和支持，集体修行带来个人突破。与志同道合的人分享灵性体验，共同成长。"
+        },
+        reversed: {
+          general: "社交过度或孤立自己，朋友之间出现矛盾或背叛。过度沉迷于享乐而忽视了重要的事情。",
+          love: "感情中可能出现第三者的介入，或者因为过度社交而忽视了伴侣。友谊变成了八卦的温床，需要甄别真假朋友。",
+          career: "团队凝聚力下降，同事之间出现嫌隙。工作中的社交活动变成了负担而非享受，需要设定界限。",
+          spiritual: "灵性社群中出现不和谐，集体能量受到干扰。审视这个群体是否仍然支持你的成长，必要时保持距离。"
+        }
+      },
+      {
+        id: "cups-04",
+        number: 4,
+        name: "圣杯四",
+        nameEn: "Four of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["冷漠", "不满", "沉思", "忽视"],
+        upright: {
+          general: "对现状感到无聊和不满，即使机会摆在面前也提不起兴趣。内心的沉闷需要被打破，但首先要弄清楚你真正想要的是什么。",
+          love: "对感情现状感到厌倦或冷淡，忽视了伴侣的付出。也可能有新的追求者出现但你并不感兴趣，反思一下自己的真实需求。",
+          career: "对工作失去热情和动力，即使有新的机会也缺乏积极性。这种倦怠感提示你需要重新找到工作的意义。",
+          spiritual: "灵性生活进入平淡期，冥想变得枯燥无味。这是一个向内深入反省的信号，而非放弃修行的理由。"
+        },
+        reversed: {
+          general: "从冷漠和消沉中觉醒，重新看到了生活中的机遇和美好。打开心扉接受新的可能性，走出自我封闭。",
+          love: "重新燃起对感情的兴趣和热情，或者终于注意到了一直在身边默默付出的人。走出情感的低谷，重新投入爱。",
+          career: "对工作重燃热情，抓住了之前忽视的机会。新的视角让你看到了职业发展的新方向，积极行动起来。",
+          spiritual: "灵性的觉知重新活跃起来，从沉闷中觉醒。新的灵感和修行方式让你重新感受到灵性的活力。"
+        }
+      },
+      {
+        id: "cups-05",
+        number: 5,
+        name: "圣杯五",
+        nameEn: "Five of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["失落", "悲伤", "遗憾", "聚焦负面"],
+        upright: {
+          general: "沉浸在失去和悲伤之中，只看到了打翻的杯子而忽略了仍然完好的那些。允许自己悲伤，但也不要忘记你仍然拥有的。",
+          love: "感情中经历了失望和伤心，可能是分手、争吵或期望落空。给自己时间疗愈，同时也看看关系中仍然值得珍惜的部分。",
+          career: "工作上的失误或损失让你感到沮丧，过度关注失败而忽略了手中仍有的资源。从挫折中学习，不要沉溺于后悔。",
+          spiritual: "灵魂正在经历悲伤和哀悼的过程，这是疗愈的必经之路。允许情绪流动，但不要让悲伤成为永久的居所。"
+        },
+        reversed: {
+          general: "开始从悲伤中恢复，转身看到了仍然拥有的美好。接受已经发生的事情，带着经验教训向前走。",
+          love: "从感情的伤痛中逐渐恢复，学会放下过去的遗憾。或者终于愿意给自己和新的感情一个机会。",
+          career: "从工作失败中汲取教训，重新振作起来。不再纠结于过去的错误，把注意力放在能够改变的事情上。",
+          spiritual: "灵魂层面的疗愈正在进行，悲伤转化为智慧和慈悲。每一次失去都是深化对生命理解的机会。"
+        }
+      },
+      {
+        id: "cups-06",
+        number: 6,
+        name: "圣杯六",
+        nameEn: "Six of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["怀旧", "童真", "回忆", "重逢"],
+        upright: {
+          general: "过去的美好回忆涌上心头，可能与旧时的人事物重逢。以纯真和善良的心对待当下，回归初心的美好。",
+          love: "旧日恋人可能重新出现在你的生活中，或者与伴侣回忆起恋爱初期的甜蜜。用孩子般纯真的爱去温暖彼此。",
+          career: "过去的工作经验或人脉关系再次发挥作用，可能回到以前的公司或行业。怀旧的同时也要审视这是否是正确的方向。",
+          spiritual: "回到灵性修行的初心，找回最初的纯真和感动。童年的灵性体验中可能蕴含着重要的线索和启示。"
+        },
+        reversed: {
+          general: "沉溺于过去无法前行，或者对童年和过往持有不健康的执念。美化过去会阻碍你活在当下。",
+          love: "过度沉迷于旧日的感情记忆，无法全心投入当下的关系。放下对前任的执念，才能真正拥抱新的爱情。",
+          career: "固守过去的工作方式不愿创新，或者对曾经的成就念念不忘。活在过去的光环中会阻碍现在的发展。",
+          spiritual: "灵性上停留在过去的认知水平，不愿接受新的领悟和变化。成长意味着超越旧有的框架，即使那些框架曾经是美好的。"
+        }
+      },
+      {
+        id: "cups-07",
+        number: 7,
+        name: "圣杯七",
+        nameEn: "Seven of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["幻想", "选择", "诱惑", "白日梦"],
+        upright: {
+          general: "面前出现了众多的可能性和选择，但其中有些是幻象。在做决定之前需要分辨哪些是真实可行的，哪些只是白日梦。",
+          love: "对感情抱有不切实际的幻想，或者面对多个选择不知该追随哪个。回到现实，分清哪段感情是真实而非投射。",
+          career: "职业选择看似丰富但让人眼花缭乱，需要理性分析哪些机会是真正可行的。不要被表面的光鲜所迷惑。",
+          spiritual: "灵性幻象和现实之间的界限模糊，可能被虚幻的灵性体验所迷惑。用智慧去辨别真实的觉知和自我欺骗。"
+        },
+        reversed: {
+          general: "从幻想中回到现实，开始做出清晰和务实的选择。或者因为太多选择而陷入决策瘫痪。",
+          love: "对感情的期望变得更加务实和理性，不再被不切实际的浪漫幻想控制。准备好接受真实而非完美的爱情。",
+          career: "看清了职业选择的本质，不再被虚假的承诺所迷惑。聚焦于一两个最务实的方向全力以赴。",
+          spiritual: "灵性辨识力增强，能够区分真正的觉知和自我幻觉。脚踏实地的修行比虚幻的灵性体验更有价值。"
+        }
+      },
+      {
+        id: "cups-08",
+        number: 8,
+        name: "圣杯八",
+        nameEn: "Eight of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["离开", "放弃", "寻找", "更深意义"],
+        upright: {
+          general: "勇敢地离开不再满足你的现状，去寻找更深层的意义。虽然放弃已有的一切需要勇气，但你的灵魂知道必须继续前行。",
+          love: "选择离开一段不再有生命力的感情，尽管曾经有过美好。为了找到真正属于你的爱情，你需要先放下不再适合的关系。",
+          career: "感到当前的工作已经无法满足你的内心需求，选择离开去寻找更有意义的事业。物质的安定不能弥补灵魂的空虚。",
+          spiritual: "灵魂的呼唤让你踏上寻找更深真理的道路，愿意放下舒适区去追寻内心的召唤。这是灵性朝圣的开始。"
+        },
+        reversed: {
+          general: "犹豫是否应该离开当前的处境，害怕失去已有的安全感。也可能是盲目逃避问题而非真正在寻找答案。",
+          love: "不敢离开不满意的感情，因为害怕孤独或失去安全感。也可能反复在离开和回头之间摇摆不定。",
+          career: "虽然不满意现在的工作但缺乏离开的勇气。或者频繁跳槽而没有真正解决内心的不满足。",
+          spiritual: "在灵性道路上缺乏前进的勇气，害怕未知而停留在舒适区。真正的成长在舒适区的边缘之外。"
+        }
+      },
+      {
+        id: "cups-09",
+        number: 9,
+        name: "圣杯九",
+        nameEn: "Nine of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["满足", "愿望成真", "幸福", "享受"],
+        upright: {
+          general: "你的愿望即将实现，内心充满了满足和幸福。这是一张代表心想事成的牌，享受你应得的丰盛和喜悦。",
+          love: "感情生活让你感到非常满足和幸福，与伴侣之间的默契和温馨让人陶醉。单身者的理想伴侣可能即将出现。",
+          career: "工作上的努力得到了满意的回报，对自己的成就感到自豪和满足。物质和精神层面都处于富足的状态。",
+          spiritual: "内心达到深层的满足和知足，感恩当下所拥有的一切。这份内在的丰盈是灵性修行最美好的果实。"
+        },
+        reversed: {
+          general: "表面的满足掩盖了内心的空虚，或者愿望实现后发现并没有带来预期的快乐。重新审视什么才能让你真正幸福。",
+          love: "感情看似美好但内心并不真正满足，可能在用物质或表面的和谐来掩盖深层的不幸福。诚实面对自己的感受。",
+          career: "达到了职业目标却没有想象中的满足感，物质成功无法填补精神的空缺。反思工作的真正意义所在。",
+          spiritual: "对灵性成就感到不满足或自满，总觉得还差一点什么。回归感恩的心态，当下的一切已经是最好的安排。"
+        }
+      },
+      {
+        id: "cups-10",
+        number: 10,
+        name: "圣杯十",
+        nameEn: "Ten of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["圆满", "家庭幸福", "和谐", "天伦之乐"],
+        upright: {
+          general: "情感上的至高满足，家庭和人际关系达到和谐美满的状态。这是所有杯牌中最幸福的画面，珍惜这份来之不易的天伦之乐。",
+          love: "感情达到理想的圆满状态，家庭幸福美满。与伴侣和家人之间充满了爱与和谐，这正是你一直追求的幸福。",
+          career: "工作与家庭生活达到完美的平衡，事业的成功也为家庭带来了安定。在一个充满爱的团队中工作让你感到满足。",
+          spiritual: "通过爱和关系体验到了灵性的至福，人间的幸福即是最高的灵性体验。在平凡的日常中发现了非凡的圣洁。"
+        },
+        reversed: {
+          general: "家庭或人际关系中出现不和谐，理想与现实存在差距。不要追求完美，学会接受和珍惜不完美的幸福。",
+          love: "感情或家庭生活没有达到理想状态，可能存在隐藏的矛盾和问题。完美的爱情不存在，在不完美中寻找真实的幸福。",
+          career: "工作与生活的平衡被打破，事业的追求影响了家庭的和谐。重新调整优先级，不要让成功的代价是失去所爱。",
+          spiritual: "对灵性的至福抱有不切实际的期望，将现实与理想不断比较。接受当下的不完美，幸福就在此刻。"
+        }
+      },
+      {
+        id: "cups-11",
+        number: 11,
+        name: "圣杯侍从",
+        nameEn: "Page of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["敏感", "直觉", "创意", "情感消息"],
+        upright: {
+          general: "一个温柔而充满创意的开始，直觉特别灵敏。可能收到与情感相关的好消息，保持孩子般的纯真和开放。",
+          love: "一段温柔纯真的感情正在萌芽，或者收到表达爱意的消息。以纯真和坦诚的心对待感情，不要过度计算。",
+          career: "创意灵感涌现，适合从事艺术、设计或需要情感表达的工作。一个温和的新开始或学习机会正在到来。",
+          spiritual: "直觉和灵感特别活跃，梦境传递着重要的信息。以孩子般的好奇和纯真去探索灵性世界。"
+        },
+        reversed: {
+          general: "情绪化或不成熟的行为模式出现，也可能收到令人失望的情感消息。创造力被阻塞或缺乏方向。",
+          love: "感情中表现出不成熟的一面，情绪化的反应破坏了关系的和谐。也可能因为过于天真而受到欺骗。",
+          career: "创意受阻或工作中过于情绪化影响了专业表现。需要在感性和理性之间找到平衡，不要让情绪左右判断。",
+          spiritual: "灵性上过于感性而缺乏辨别力，容易被情绪化的体验所迷惑。培养更加成熟和稳定的灵性态度。"
+        }
+      },
+      {
+        id: "cups-12",
+        number: 12,
+        name: "圣杯骑士",
+        nameEn: "Knight of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["浪漫", "魅力", "追求", "理想主义"],
+        upright: {
+          general: "一位浪漫而有魅力的人物出现在你的生活中，或者你自己正以骑士的姿态追求理想。跟随内心的感召，优雅地行动。",
+          love: "一段浪漫而充满诗意的感情到来，对方可能是理想中的骑士形象。主动表达爱意，用温柔和真诚去打动对方。",
+          career: "以创意和情感智慧推动事业发展，适合艺术、咨询或服务类的工作。一个充满魅力的提议或机会即将到来。",
+          spiritual: "灵性生活中充满了诗意和美感，通过艺术和美来体验神圣。以骑士的精神追寻你的灵性理想。"
+        },
+        reversed: {
+          general: "情绪不稳定或被不切实际的幻想所驱动，浪漫主义变成了逃避现实的借口。需要更多的脚踏实地。",
+          love: "在感情中过于理想化对方，或者遇到了花言巧语但不可靠的人。看清对方的真实面目，不要被表面的浪漫所蒙蔽。",
+          career: "工作中缺乏实际行动力，空有美好的愿景却无法落实。也可能被不靠谱的合作提议所吸引，保持清醒的判断力。",
+          spiritual: "灵性追求变成了逃避现实的工具，沉迷于美好的灵性幻象。真正的灵性需要面对现实而非逃离它。"
+        }
+      },
+      {
+        id: "cups-13",
+        number: 13,
+        name: "圣杯王后",
+        nameEn: "Queen of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["慈悲", "直觉", "疗愈", "情感成熟"],
+        upright: {
+          general: "以深沉的情感智慧和直觉力面对生活，成为他人的情感支柱。你的慈悲和理解力能够疗愈身边的人。",
+          love: "在感情中展现出成熟的情感智慧和无条件的关爱，成为伴侣的心灵港湾。用直觉去感知对方的需求，爱在无言中流动。",
+          career: "以同理心和直觉力在工作中发挥独特的作用，适合心理咨询、疗愈或照护类的职业。情感智商是你最大的职业优势。",
+          spiritual: "达到了情感层面的灵性成熟，慈悲心自然流露。你的直觉力达到了很高的水平，成为了他人灵性成长的支持者。"
+        },
+        reversed: {
+          general: "情感过度敏感或被他人的情绪所淹没，边界感模糊导致能量流失。也可能压抑了真实的情感，变得冷漠退缩。",
+          love: "在感情中过度牺牲或情绪化，失去了自我的中心。也可能因为过去的情感创伤而建起了坚固的防御墙。",
+          career: "工作中过度受到情绪的影响，难以保持专业的客观性。也可能因为不懂得设定边界而被同事的情绪所拖累。",
+          spiritual: "灵性上过于被情绪所控制，无法保持清明的觉知。学会做情绪的观察者而非被它们裹挟，建立健康的能量边界。"
+        }
+      },
+      {
+        id: "cups-14",
+        number: 14,
+        name: "圣杯国王",
+        nameEn: "King of Cups",
+        arcana: "minor",
+        suit: "cups",
+        suitCn: "圣杯",
+        element: "水",
+        symbol: "💧",
+        keywords: ["情感掌控", "智慧", "平衡", "外交"],
+        upright: {
+          general: "以成熟稳定的方式掌控情感，在感性和理性之间达到了完美的平衡。你是情绪的主人而非奴隶，用智慧引导内心的力量。",
+          love: "在感情中展现出情感的成熟和稳定，既有深沉的爱也有理性的判断。成为伴侣可以依靠的情感支柱，用智慧经营爱情。",
+          career: "以情商和外交手腕在职场中游刃有余，擅长处理复杂的人际关系。适合领导岗位或需要调解协商的工作。",
+          spiritual: "情感和灵性达到了高度的整合与平衡，能够在波涛汹涌的内心世界中保持沉稳的中心。成为他人情感和灵性的引导者。"
+        },
+        reversed: {
+          general: "情绪管理失控或过度压抑感情，可能借助外物来逃避内心的痛苦。也可能利用情感来操控他人。",
+          love: "在感情中情绪不稳定或利用情感操控对方，可能有酗酒或其他逃避行为。正视内心的伤痛，而非用破坏性的方式去处理。",
+          career: "工作中情绪失控影响了领导力和决策质量，可能因为情感问题而影响专业表现。寻求帮助来解决情绪管理的问题。",
+          spiritual: "灵性修行中的情感问题被绕过而非面对，表面的平静掩盖着深层的混乱。诚实地面对内心最深处的情感创伤。"
+        }
+      }
+    ],
+    swords: [],
+    pentacles: []
+  }
+};
+
+
+
+// === Minor Arcana 2 ===
+
+// ============================================================
+// Minor Arcana - Swords (宝剑) & Pentacles (金币)
+// ============================================================
+
+const SWORDS_DATA = [
+  {
+    id: "swords-01",
+    number: 1,
+    name: "宝剑一",
+    nameEn: "Ace of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["清晰", "真相", "突破", "决断"],
+    symbol: "⚔",
+    upright: {
+      general: "思维达到前所未有的清晰，迷雾散去后真相显现。这是做出重要决定的最佳时机，你的判断力正处于巅峰。",
+      love: "感情中出现了坦诚对话的契机，双方终于能够把话说清楚。单身者可能遇到一段以精神共鸣为起点的关系。",
+      career: "新的想法或项目带来突破性进展，思路清晰让你在工作中占据优势。适合启动需要智慧和策略的新计划。",
+      spiritual: "心智上的觉醒正在发生，过去困惑你的问题突然豁然开朗。用理性之光照亮内心，真相往往简单而直接。"
+    },
+    reversed: {
+      general: "思绪混乱，难以做出清晰的判断。可能在用错误的逻辑说服自己，或者刻意回避某个显而易见的真相。",
+      love: "沟通中存在误解或刻意隐瞒，对话变成了争论而非理解。警惕用言语伤害对方，或被对方的话术操控。",
+      career: "计划缺乏可行性，想法虽多但都浮于表面。可能遭遇信息不对称带来的损失，做决策前务必核实事实。",
+      spiritual: "过度依赖理性分析反而阻碍了直觉的发展。思维陷入死循环，需要暂时放下逻辑，让内心安静下来。"
+    }
+  },
+  {
+    id: "swords-02",
+    number: 2,
+    name: "宝剑二",
+    nameEn: "Two of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["抉择", "僵局", "回避", "平衡"],
+    symbol: "⚔",
+    upright: {
+      general: "面临两难抉择，两个选项各有利弊，暂时无法做出决定。蒙住眼睛不代表问题消失，拖延只会让局面更复杂。",
+      love: "感情中处于进退两难的状态，可能同时面对两段关系或两种相处模式的选择。内心深处其实已有答案，只是不愿面对。",
+      career: "职业方向上遇到分岔路口，两个机会难以取舍。不要急于决定，但也不要无限期搁置——收集更多信息再做判断。",
+      spiritual: "内心的理性与感性正在拉锯，你试图在两种信念之间找到平衡。真正的和解不是回避矛盾，而是承认两面都是自己的一部分。"
+    },
+    reversed: {
+      general: "长期逃避的问题终于无法再拖，被迫做出选择。虽然过程痛苦，但一旦决定就会感到如释重负。",
+      love: "不再自欺欺人，看清了感情中的真实状况。可能做出一个艰难但必要的决定，打破情感上的僵局。",
+      career: "信息过载导致分析瘫痪，或者终于下定决心选择了一条路。不完美的行动胜过完美的犹豫。",
+      spiritual: "开始正视内心的冲突而非压抑它。当你摘下眼罩直面真相时，才发现恐惧远比现实小得多。"
+    }
+  },
+  {
+    id: "swords-03",
+    number: 3,
+    name: "宝剑三",
+    nameEn: "Three of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["心碎", "悲伤", "背叛", "释放"],
+    symbol: "⚔",
+    upright: {
+      general: "正在经历一段令人心痛的时期，可能是分离、失望或被信任的人伤害。痛苦是真实的，允许自己去感受它。",
+      love: "感情遭受重大打击——可能是分手、第三者介入或深刻的误解。这段伤痛虽然剧烈，但它正在清除不健康的关系模式。",
+      career: "遭遇令人失望的消息，可能是被拒绝、项目失败或同事间的信任破裂。承认损失，但不要让悲伤吞噬你的行动力。",
+      spiritual: "心灵正在经历必要的净化过程，旧的信念体系在瓦解。穿越悲伤的唯一方式是直面它，而非绕道而行。"
+    },
+    reversed: {
+      general: "最痛苦的阶段正在过去，伤口开始愈合。可能终于放下了一段执念，或者找到了从悲伤中走出来的力量。",
+      love: "从过去的情伤中逐渐恢复，开始原谅自己或对方。但也可能意味着在伤痛中停滞太久，拒绝放手。",
+      career: "从职业挫折中吸取教训，重新找到方向。之前的失败经历变成了宝贵的经验，为下一步奠定基础。",
+      spiritual: "学会与痛苦共存而不被它定义。伤疤不会消失，但它记录的是你的韧性而非你的脆弱。"
+    }
+  },
+  {
+    id: "swords-04",
+    number: 4,
+    name: "宝剑四",
+    nameEn: "Four of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["休息", "恢复", "静修", "蓄力"],
+    symbol: "⚔",
+    upright: {
+      general: "身心都需要一段深度休整的时间。这不是懒惰，而是战略性的暂停——在下一场战斗之前恢复精力。",
+      love: "感情需要一段冷静期，双方都需要空间来整理思绪。适当的距离不是疏远，而是为了更好地重新靠近。",
+      career: "工作压力达到临界点，必须主动按下暂停键。休假、减速或暂时搁置某个项目，都好过燃尽后的崩溃。",
+      spiritual: "进入内省和冥想的时期，外在的喧嚣需要被屏蔽。在安静中你会听到一直被忽略的内心声音。"
+    },
+    reversed: {
+      general: "休息够了，是时候重新投入行动。也可能是过度休息变成了逃避，用「还没准备好」做借口拖延。",
+      love: "从情感的休眠中苏醒，准备好重新面对关系中的问题。或者发现给自己太多独处时间反而加重了孤独感。",
+      career: "重返工作状态，精力和动力都已恢复。如果一直拖延复工，问问自己真正在害怕什么。",
+      spiritual: "从深度内省中带着新的认知回到现实世界。灵性的成长最终要在日常生活中落地。"
+    }
+  },
+  {
+    id: "swords-05",
+    number: 5,
+    name: "宝剑五",
+    nameEn: "Five of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["冲突", "争斗", "输赢", "代价"],
+    symbol: "⚔",
+    upright: {
+      general: "一场争斗以不愉快的方式收场，即使你赢了也是惨胜。有些胜利不值得追求，因为代价是关系和信任的破裂。",
+      love: "感情中出现了激烈的对抗，双方都想证明自己是对的。争赢了道理却输掉了感情——问问自己到底想要什么。",
+      career: "职场竞争进入白热化，可能存在不公平的手段或暗箱操作。即使获胜也要检视过程中是否损害了职业声誉。",
+      spiritual: "自我（ego）在主导你的行为，把每件事都变成输赢之争。真正的力量不在于击败他人，而在于不需要通过战胜别人来证明自己。"
+    },
+    reversed: {
+      general: "意识到无意义的争斗该结束了，主动选择退让或和解。承认失败需要勇气，但有时放弃才是真正的赢。",
+      love: "经历冲突后双方开始反思，愿意放下骄傲去修复关系。也可能是决定不再为不值得的感情消耗自己。",
+      career: "从职场争斗中抽身，选择不再参与办公室政治。或者在经历了不愉快的竞争后，重新审视自己的职业价值观。",
+      spiritual: "放下争胜之心，接受不是所有战斗都需要你参与。真正的智慧是知道什么时候该放下剑。"
+    }
+  },
+  {
+    id: "swords-06",
+    number: 6,
+    name: "宝剑六",
+    nameEn: "Six of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["过渡", "转变", "离开", "疗愈"],
+    symbol: "⚔",
+    upright: {
+      general: "正在离开一个困难的处境，走向更平静的水域。虽然身后的伤痛还未完全愈合，但你已经迈出了最重要的一步。",
+      love: "感情正在经历过渡期，可能是从一段伤痛中走出来，或者和伴侣一起度过难关向前看。离开是为了找到更好的。",
+      career: "职业上的转换期——可能是换工作、换城市或调整方向。过程中会有不安，但你正在驶向更适合自己的位置。",
+      spiritual: "心灵正从暴风骤雨中走向平静，虽然还带着伤痕但方向是对的。接受过渡期的不确定性，相信前方的水面会越来越平。"
+    },
+    reversed: {
+      general: "想要离开却走不了，被过去的人事物牵绊住。或者一直在逃避，从未真正处理过潜在的问题，只是换了一个地方继续逃。",
+      love: "无法走出过去的感情阴影，带着旧伤进入新关系。或者想离开一段不健康的关系但缺乏勇气和资源。",
+      career: "职业转换遇到阻碍，可能是时机不对或准备不足。也可能是过于频繁地跳槽，核心问题其实出在自己身上。",
+      spiritual: "抗拒必要的改变，执着于已经不再适合你的旧模式。真正的疗愈需要你主动松开紧握过去的手。"
+    }
+  },
+  {
+    id: "swords-07",
+    number: 7,
+    name: "宝剑七",
+    nameEn: "Seven of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["策略", "欺骗", "隐瞒", "独行"],
+    symbol: "⚔",
+    upright: {
+      general: "需要运用策略和智谋来处理当前局面，但要注意手段是否正当。也可能暗示周围有人在隐瞒什么，保持警觉。",
+      love: "感情中存在不坦诚的成分——可能是你在隐瞒什么，也可能是对方有所保留。秘密终究会浮出水面，不如主动坦白。",
+      career: "需要采取独立行动或非常规策略来推进工作。但小心走捷径带来的风险，聪明和狡猾只有一线之隔。",
+      spiritual: "审视自己是否在对自己说谎。最难识破的欺骗是自我欺骗——那些你告诉自己的「没关系」和「无所谓」。"
+    },
+    reversed: {
+      general: "隐瞒的事情即将败露，谎言被拆穿。或者你决定不再走捷径，选择光明正大地解决问题。",
+      love: "秘密暴露导致信任危机，关系面临严峻考验。如果选择坦诚以对，虽然痛苦但至少给了关系重建的机会。",
+      career: "不正当的手段被发现，面临声誉风险。也可能是你发现了他人的欺瞒，需要决定如何应对。",
+      spiritual: "不再自欺欺人，开始面对一直逃避的真相。诚实面对自己是痛苦的，但也是解脱的起点。"
+    }
+  },
+  {
+    id: "swords-08",
+    number: 8,
+    name: "宝剑八",
+    nameEn: "Eight of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["困境", "受限", "自困", "盲区"],
+    symbol: "⚔",
+    upright: {
+      general: "感觉被困住无路可走，但实际上束缚你的大多是自己的思维模式。蒙眼的绳子是松的——你随时可以挣脱，只是还没意识到。",
+      love: "在感情中感到无力和被困，觉得自己没有选择。但仔细看看——是真的走不了，还是你害怕走了之后的未知？",
+      career: "觉得职业发展陷入死局，看不到出路。但局限往往来自你对自身能力的低估或对风险的过度恐惧。换个角度重新评估。",
+      spiritual: "被恐惧和消极思维所包围，陷入受害者心态。觉察到「我被困住了」这个想法本身就是解脱的开始。"
+    },
+    reversed: {
+      general: "开始意识到所谓的困境大部分是自己制造的，找到了松绑的方法。恢复力量感，重新看到选择和可能性。",
+      love: "从不健康的关系模式中觉醒，不再让恐惧左右情感决定。开始相信自己值得更好的对待。",
+      career: "打破职业上的自我设限，发现了之前看不到的机会。也可能是终于鼓起勇气离开了一个压抑的工作环境。",
+      spiritual: "思维的牢笼正在瓦解，你开始看到恐惧背后的幻象。真正的自由从来不需要外在条件改变，只需要内在视角的转换。"
+    }
+  },
+  {
+    id: "swords-09",
+    number: 9,
+    name: "宝剑九",
+    nameEn: "Nine of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["焦虑", "噩梦", "失眠", "过虑"],
+    symbol: "⚔",
+    upright: {
+      general: "深陷焦虑和恐惧之中，夜不能寐。脑海中反复播放最坏的情况，但请记住——大部分你担心的事永远不会发生。",
+      love: "对感情过度焦虑，把微小的问题放大成灾难。也可能是过去的情感创伤在夜深人静时反复折磨你。",
+      career: "工作压力导致严重的焦虑和失眠，对未来充满不安。你把问题想得比实际严重得多——试着把恐惧写下来，看看有多少是真实的。",
+      spiritual: "心魔正在吞噬你的内心平静，负面思维形成了恶性循环。焦虑不是你的敌人，它只是在提醒你需要关注内在的伤口。"
+    },
+    reversed: {
+      general: "最黑暗的时刻正在过去，焦虑开始减轻。也可能终于向他人敞开心扉寻求帮助，不再独自承受。",
+      love: "从情感焦虑中逐步走出来，学会不再用最坏的假设折磨自己。过去的阴影在失去对你的控制力。",
+      career: "工作焦虑有所缓解，开始理性地看待问题而非灾难化思维。寻求专业支持是明智的选择，不是软弱。",
+      spiritual: "学会与焦虑共处而非被它淹没，内心正在恢复宁静。黎明前最黑暗的时刻已经过去了。"
+    }
+  },
+  {
+    id: "swords-10",
+    number: 10,
+    name: "宝剑十",
+    nameEn: "Ten of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["终结", "谷底", "崩塌", "重生"],
+    symbol: "⚔",
+    upright: {
+      general: "一个周期以最痛苦的方式结束了，感觉像是被彻底击垮。但好消息是：这已经是最低谷，从这里只能向上走。",
+      love: "一段感情走到了终点，方式可能很残酷。背叛、彻底的心碎或多重打击同时降临。允许自己哀悼，但知道——结束也是新开始。",
+      career: "职业上遭遇重大挫败——项目失败、被解雇或长期努力付诸东流。虽然伤痛巨大，但旧的不去新的不来。",
+      spiritual: "旧的自我在彻底瓦解中，这是一种死亡与重生的过程。最深的伤口往往催生最深的觉醒。当一切都被摧毁时，你才知道什么是真正无法被夺走的。"
+    },
+    reversed: {
+      general: "从谷底开始缓慢爬升，最坏的已经过去。也可能是在抗拒一个必然的结局，拖延只会让痛苦持续更久。",
+      love: "在感情的废墟上看到了新生的可能，或者终于接受了一段关系的终结。止损后才能迎接新的开始。",
+      career: "从职业低谷中看到转机，之前的崩塌反而清除了不适合你的路径。慢慢重建，这次的基础会更牢固。",
+      spiritual: "拒绝放手一个已经结束的阶段，或者正在从精神上的「暗夜」中走出来。最重要的重生发生在你以为一切都完了的时候。"
+    }
+  },
+  {
+    id: "swords-11",
+    number: 11,
+    name: "宝剑侍从",
+    nameEn: "Page of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["好奇", "机敏", "观察", "直言"],
+    symbol: "⚔",
+    upright: {
+      general: "思维活跃、充满好奇心的阶段，渴望学习新知识和探索新领域。保持敏锐的观察力，但也要学会在开口之前思考。",
+      love: "对感情抱有新鲜感和好奇心，喜欢通过对话和思想交流来建立连接。但要注意，过于犀利的言辞可能无意中伤人。",
+      career: "处于学习和准备阶段，像海绵一样吸收信息。适合调研、收集情报和制定计划。你的观察力是最大的资产。",
+      spiritual: "以初学者的心态探索精神世界，充满求知欲。保持质疑精神是好的，但也要给直觉留出空间。"
+    },
+    reversed: {
+      general: "言多必失，话说得太快太尖锐。或者把聪明用在了错误的地方——八卦、搬弄是非、用言语操纵他人。",
+      love: "在感情中太注重分析和挑剔，缺乏情感的温度。也可能遭遇流言蜚语对关系的干扰。",
+      career: "计划太多行动太少，或者在工作中搬弄是非。散播未经证实的消息会损害你的专业信誉。",
+      spiritual: "陷入知识的傲慢，以为读了几本书就懂了一切。真正的智慧从谦逊开始。"
+    }
+  },
+  {
+    id: "swords-12",
+    number: 12,
+    name: "宝剑骑士",
+    nameEn: "Knight of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["冲锋", "果断", "急躁", "锐利"],
+    symbol: "⚔",
+    upright: {
+      general: "以极快的速度和坚定的决心追求目标，势不可挡。行动力和决断力都很强，但速度太快可能忽略细节和他人的感受。",
+      love: "感情来得猛烈而直接，像一阵疾风。追求者热情大胆但可能缺乏耐心。已有伴侣的人可能因太过强势而给对方压力。",
+      career: "以雷厉风行的姿态推进工作，效率极高。适合需要快速决策和大胆行动的项目，但不适合需要耐心和外交手腕的事务。",
+      spiritual: "以战士的姿态追求真理，不怕挑战权威和打破常规。但要警惕把追求真理变成攻击异见——锋利的剑也需要懂得收回。"
+    },
+    reversed: {
+      general: "鲁莽行事导致不必要的冲突和损失。冲动之下说了不该说的话、做了不该做的决定，事后追悔莫及。",
+      love: "在感情中太过冲动和攻击性，一言不合就爆发。也可能遇到一个控制欲强、言辞刻薄的人。",
+      career: "因操之过急而犯下严重错误，或因言辞激烈与同事产生摩擦。放慢脚步，三思而后行。",
+      spiritual: "精神上的偏执和固执，把自己的观点当作唯一的真理。真正的勇气不是进攻，而是愿意倾听和改变。"
+    }
+  },
+  {
+    id: "swords-13",
+    number: 13,
+    name: "宝剑王后",
+    nameEn: "Queen of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["独立", "洞察", "清醒", "公正"],
+    symbol: "⚔",
+    upright: {
+      general: "以清醒的头脑和独立的判断力面对生活。经历过痛苦但没有被击倒，反而变得更加睿智和强大。能够将情感与理性分开，做出公正的决定。",
+      love: "在感情中保持独立和清醒，不会因为孤独而降低标准。已有伴侣的人能够用智慧处理关系中的问题，而非用情绪。",
+      career: "以专业、客观和高效的方式处理工作，赢得他人的尊重。擅长分析问题、提出建设性批评和做出明智决策。",
+      spiritual: "经历过心灵的风暴后获得了内在的平静和智慧。能够既保持同理心又不被他人的情绪带走，这是一种难得的平衡。"
+    },
+    reversed: {
+      general: "过于冷漠和尖刻，用理性当作隔绝情感的盔甲。孤立自己，因为害怕再次受伤而拒绝一切亲密关系。",
+      love: "在感情中太过苛刻和挑剔，设置了过高的壁垒。伴侣觉得你冷若冰霜、不近人情，或者你用冷暴力代替沟通。",
+      career: "在工作中显得刻薄或独断，批评过多认可过少。也可能把工作中的冷酷带入了个人生活。",
+      spiritual: "过度依赖理智而切断了与感受的连接。真正的智慧不是没有情感，而是让理性和感性各安其位。"
+    }
+  },
+  {
+    id: "swords-14",
+    number: 14,
+    name: "宝剑国王",
+    nameEn: "King of Swords",
+    arcana: "minor",
+    suit: "swords",
+    suitCn: "宝剑",
+    element: "风",
+    keywords: ["权威", "理性", "公正", "纪律"],
+    symbol: "⚔",
+    upright: {
+      general: "以最高的理性和公正来主导局面，思维清晰、判断精准。能够不带偏见地分析问题，做出对所有人都公平的决定。",
+      love: "以成熟、理性的方式处理感情问题。可能代表一个聪明、有主见、善于沟通的伴侣。感情中的决策需要用头脑而非冲动。",
+      career: "展现出卓越的领导力和专业素养，凭借清晰的思维和严谨的逻辑赢得权威地位。适合处理法律、谈判或需要精确分析的事务。",
+      spiritual: "达到了心智上的高度成熟，能够用清晰的洞察力透视事物本质。你的智慧不仅服务自己，也能引导他人看清方向。"
+    },
+    reversed: {
+      general: "权力被滥用，用智力和言辞压制他人。冷酷无情地追求自己的目标，不顾他人的感受。或者判断力失灵，做出不公正的决定。",
+      love: "在感情中独断专行，用逻辑碾压伴侣的情感需求。也可能遇到一个控制欲强、精于话术操纵的人。",
+      career: "职场中遇到一个专制的上级，或者自己变成了那个人。权力使人腐化——检视你是否还在为公正服务。",
+      spiritual: "智力的傲慢达到顶峰，以为理性可以解释一切。真正的智者知道理性的边界在哪里。"
+    }
+  }
+];
+
+const PENTACLES_DATA = [
+  {
+    id: "pentacles-01",
+    number: 1,
+    name: "金币一",
+    nameEn: "Ace of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["机遇", "丰盛", "根基", "实现"],
+    symbol: "⬟",
+    upright: {
+      general: "一个新的物质机遇正在降临——可能是财务上的、事业上的或健康方面的。抓住它并好好培育，这是打下坚实基础的最佳时机。",
+      love: "一段稳固而务实的新关系开始萌芽，或者现有关系进入更实质性的阶段——同居、订婚或共同规划未来。",
+      career: "绝佳的新机会出现：新工作、新项目或创业的种子。这个机会很实在，不是空中楼阁，但需要你付出扎实的努力去培育。",
+      spiritual: "开始将精神追求与物质生活整合，明白灵性不需要拒绝物质。在日常生活的每一个细节中都能找到修行的意义。"
+    },
+    reversed: {
+      general: "机会虽然来了但被错过，或者因为犹豫不决而没有抓住。也可能是对物质的执着蒙蔽了更重要的东西。",
+      love: "一段本可以很好的关系因为现实考量（经济、距离、时机）而无法开始。或者在感情中过于看重物质条件。",
+      career: "好的机会因准备不足而擦肩而过，或者投资回报不如预期。财务计划需要更谨慎的评估。",
+      spiritual: "过度沉溺于物质追求而忽略了精神成长，或者反过来过于「离地」而忽视了基本的物质需求。两者的平衡才是关键。"
+    }
+  },
+  {
+    id: "pentacles-02",
+    number: 2,
+    name: "金币二",
+    nameEn: "Two of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["平衡", "灵活", "多任务", "周转"],
+    symbol: "⬟",
+    upright: {
+      general: "同时应对多项事务，需要灵活地在不同角色和责任之间切换。虽然手忙脚乱，但你比自己以为的更擅长这种平衡术。",
+      love: "试图在感情和其他生活领域之间找到平衡。可能因为太忙而疏忽了伴侣，或者在两段感情之间摇摆不定。",
+      career: "同时兼顾多个项目或两份工作，资源和时间都需要精打细算。灵活应变是你现在最重要的能力。",
+      spiritual: "在物质责任和精神追求之间寻找平衡点。生活不必是非此即彼——学会在变动中保持中心。"
+    },
+    reversed: {
+      general: "试图同时做太多事情导致全面失控，哪个都没做好。过度承诺消耗了你所有的精力，必须学会取舍。",
+      love: "生活的混乱严重影响了感情质量，没有时间和精力经营关系。再不调整优先级，重要的关系会流失。",
+      career: "资源分配严重失衡，财务状况捉襟见肘。不是做更多的事，而是要决定哪些事不值得做。",
+      spiritual: "生活完全失去了节奏和秩序，内心也随之动荡不安。先稳住最基本的——其他的可以放一放。"
+    }
+  },
+  {
+    id: "pentacles-03",
+    number: 3,
+    name: "金币三",
+    nameEn: "Three of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["合作", "精进", "技艺", "协作"],
+    symbol: "⬟",
+    upright: {
+      general: "团队协作产生了出色的成果，每个人的专业技能都得到了充分发挥。你的工艺和专业性正在获得认可。",
+      love: "双方共同努力经营关系，像建筑师一样一砖一瓦地构建共同生活。关系建立在互相尊重和实际行动上，而非空洞的承诺。",
+      career: "专业能力得到认可，团队合作顺畅高效。适合接受培训、提升技能或参与需要多方协作的项目。你的工作质量会说话。",
+      spiritual: "认识到灵性成长也需要「手艺」——持续的练习、向师长学习、与同修交流，每一步都是在完善内在的殿堂。"
+    },
+    reversed: {
+      general: "团队协作出现问题——沟通不畅、分工不明确或有人不尽力。也可能是自己的技能不够扎实导致成果不理想。",
+      love: "双方在关系建设上步调不一致，一方在努力另一方在敷衍。共同目标不清晰让关系失去方向。",
+      career: "工作质量下滑或团队内部产生摩擦。可能被批评专业能力不足——与其辩解不如认真提升。",
+      spiritual: "灵性修行流于形式，缺乏真正的用心和投入。闭门造车不如寻找良师益友一起成长。"
+    }
+  },
+  {
+    id: "pentacles-04",
+    number: 4,
+    name: "金币四",
+    nameEn: "Four of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["守财", "控制", "安全", "执着"],
+    symbol: "⬟",
+    upright: {
+      general: "紧紧抓住已有的东西不肯放手——可能是金钱、地位或安全感。节俭和保守在一定程度上是明智的，但过度执着会让你错过成长的机会。",
+      love: "在感情中占有欲强或过于保守，害怕失去所以紧紧控制。这种窒息式的爱会把对方推开，试着在安全感和自由之间找到平衡。",
+      career: "财务上非常保守和稳健，善于存储和管理资源。但过于吝啬投资（无论是金钱还是时间）会限制发展。有时候需要花钱才能赚钱。",
+      spiritual: "执着于物质安全感，把自我价值建立在拥有的东西上。紧握的拳头什么都抓不住——真正的安全感来自内在，不来自银行账户。"
+    },
+    reversed: {
+      general: "终于开始松手——可能是慷慨解囊，也可能是不得不放弃执着的东西。或者走向另一个极端：挥霍无度，完全不考虑未来。",
+      love: "放下控制欲，给关系更多呼吸空间。或者因为太过计较得失而最终失去了一段感情。",
+      career: "愿意冒险投资，打破过于保守的格局。但也要警惕冲动消费或不理智的财务决策。",
+      spiritual: "开始理解「拥有」和「存在」的区别。当你不再定义自己为所拥有的东西时，真正的自由就来了。"
+    }
+  },
+  {
+    id: "pentacles-05",
+    number: 5,
+    name: "金币五",
+    nameEn: "Five of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["困窘", "匮乏", "排斥", "考验"],
+    symbol: "⬟",
+    upright: {
+      general: "正在经历物质上或精神上的匮乏和困难期——经济拮据、健康问题或被排斥在外。但注意看：教堂的门是开着的，帮助就在身边，只是你还没开口。",
+      love: "感情中经历孤独和被冷落的痛苦，可能是实际的分离或精神上的隔阂。两个人一起受苦时，至少还有彼此——不要让困难把你们推得更远。",
+      career: "面临经济困难或职业低谷——失业、降薪或投资亏损。这是最考验人的时刻，但也是重新评估什么才是真正重要的机会。",
+      spiritual: "灵魂的「暗夜」，感觉被神圣力量遗弃。但考验的意义不是惩罚，而是让你发现在失去一切之后，什么是真正带不走的。"
+    },
+    reversed: {
+      general: "最困难的时期正在过去，经济状况或健康问题开始好转。也可能终于放下面子寻求帮助，打开了那扇一直存在的门。",
+      love: "感情中的困难期接近尾声，两人重新找到了彼此。经历过匮乏之后，更懂得珍惜拥有的东西。",
+      career: "财务状况逐步改善，新的收入来源出现。经历过低谷后对金钱有了更成熟的态度，不再把安全感完全寄托在物质上。",
+      spiritual: "穿越精神上的黑暗期，重新感受到与更高力量的连接。苦难让你更有同理心，你的伤口将成为帮助他人的窗口。"
+    }
+  },
+  {
+    id: "pentacles-06",
+    number: 6,
+    name: "金币六",
+    nameEn: "Six of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["给予", "接受", "慷慨", "公平"],
+    symbol: "⬟",
+    upright: {
+      general: "资源的分享和流动——你可能是给予者也可能是接受者。慷慨地帮助他人，或感恩地接受他人的帮助，两者都需要勇气。",
+      love: "感情中给予和接受的关系处于良好状态。也可能暗示一方在物质或情感上给予更多——注意保持平等和互惠。",
+      career: "获得经济上的支持——加薪、奖金、贷款批准或投资回报。如果你处于优势地位，适当回馈和提携后辈会让你获得更多。",
+      spiritual: "理解给予和接受是同一枚硬币的两面。真正的慷慨不是施舍，是尊重；真正的接受不是示弱，是信任。"
+    },
+    reversed: {
+      general: "给予和接受的关系失衡——要么被利用，要么在用金钱控制他人。检查一下：你的慷慨是出于真心还是出于权力欲？",
+      love: "感情中存在不对等的权力关系，一方用物质控制另一方。或者总是一方在付出、一方在索取，这种模式必须打破。",
+      career: "遭遇不公平的待遇——同工不同酬、应得的回报被克扣。或者债务问题给你施加了巨大压力。",
+      spiritual: "带着条件和期待的给予不是真正的慷慨。审视自己的动机——你是在帮助他人还是在购买他人的感激？"
+    }
+  },
+  {
+    id: "pentacles-07",
+    number: 7,
+    name: "金币七",
+    nameEn: "Seven of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["等待", "评估", "耐心", "收获"],
+    symbol: "⬟",
+    upright: {
+      general: "种子已经种下，现在需要耐心等待收获。这是回顾已做投入、评估是否值得继续的时刻。长期的努力正在缓慢但确实地结出果实。",
+      love: "感情需要时间来成长和深化，不要急于求成。如果已经投入了很多但回报不明显，问问自己：这片土壤真的适合这颗种子吗？",
+      career: "长期项目进入了等待结果的阶段。回头看看你的投资——时间、金钱、精力——目前的方向是否还值得坚持？适时的战略评估很重要。",
+      spiritual: "灵性成长就像种庄稼，急不得。你已经做了该做的功课，现在需要的是信任过程，让时间做它的工作。"
+    },
+    reversed: {
+      general: "投入产出比严重失衡，长期努力却看不到回报。也许是方法不对，也许是方向不对——不要因为已经投入太多而不舍得止损。",
+      love: "对感情的付出感到疲惫和不值，开始质疑这段关系是否还有未来。如果种子种在了盐碱地上，再多的浇灌也长不出花。",
+      career: "工作中的投资没有产生预期回报，焦虑和不耐烦在滋长。冷静评估：是需要更多耐心，还是该换条路？",
+      spiritual: "对灵性进步感到沮丧，觉得自己在原地踏步。成长有时是看不见的——地下的根在深扎，只是地上暂时看不到花。"
+    }
+  },
+  {
+    id: "pentacles-08",
+    number: 8,
+    name: "金币八",
+    nameEn: "Eight of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["精工", "勤奋", "技艺", "专注"],
+    symbol: "⬟",
+    upright: {
+      general: "全身心投入到技艺的磨练中，一遍又一遍地打磨直到精通。这不是天赋的故事，是勤奋和专注的故事。每一次重复都让你离大师更近一步。",
+      love: "用实际行动而非甜言蜜语来经营感情——记住细节、兑现承诺、在日常中持续付出。感情的工艺精神是最深沉的浪漫。",
+      career: "处于技能精进的黄金期，通过反复练习和专注投入来提升专业水平。适合学习新技能、接受培训或深耕某个专业领域。",
+      spiritual: "灵性修行需要日复一日的坚持——冥想、反思、练习，每一天都是在锻造内在的金币。没有捷径，但每一步都算数。"
+    },
+    reversed: {
+      general: "敷衍了事，工作质量下滑。可能因为重复和枯燥而失去了精进的动力，或者完美主义让你陷入永远不够好的焦虑。",
+      love: "在感情中偷懒——停止了用心经营的细节，关系因缺乏维护而退化。爱是动词，不付诸行动就会褪色。",
+      career: "工作态度变得马虎，追求速度而牺牲质量。也可能是待在舒适区太久，该有的成长停滞了。",
+      spiritual: "修行变成了机械性的重复，失去了初心和热情。质问自己还记不记得最初为什么开始——如果记得，重新点燃那份投入。"
+    }
+  },
+  {
+    id: "pentacles-09",
+    number: 9,
+    name: "金币九",
+    nameEn: "Nine of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["丰裕", "自足", "优雅", "成就"],
+    symbol: "⬟",
+    upright: {
+      general: "通过自身努力达到了物质和精神上的富足，享受着自力更生的成果。你值得这份丰盛——它是你一步步赢来的。",
+      love: "在感情中保持独立和自给自足，不需要依赖他人来获得安全感。单身者享受着高质量的独处，等待真正匹配的人出现。",
+      career: "职业成就达到了令人满意的高度，财务自由给了你选择的权利。享受成果的同时，继续保持让你走到这里的纪律。",
+      spiritual: "内在的花园已经繁花似锦——你用耐心和坚持培育出了丰盛的灵性生活。学会享受当下的富足，不要总是追求下一个。"
+    },
+    reversed: {
+      general: "过度依赖他人或外在条件来获得安全感，自给自足的能力被削弱。也可能是物质丰富但内心空虚——有了一切却不快乐。",
+      love: "在感情中丧失了独立性，或者因为太独立而把所有人拒之门外。也可能是在用物质补偿情感上的缺失。",
+      career: "财务上过度消费或不善理财，辛苦赚来的钱留不住。也可能是对工作成果不满意，觉得自己配得上更好的。",
+      spiritual: "精神上的富足被物质欲望侵蚀，或者虽然外表光鲜但内在空洞。真正的丰裕是物质和精神都安居乐业。"
+    }
+  },
+  {
+    id: "pentacles-10",
+    number: 10,
+    name: "金币十",
+    nameEn: "Ten of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["传承", "家族", "长久", "遗产"],
+    symbol: "⬟",
+    upright: {
+      general: "达到了物质上最完满的状态——不仅自己富足，还能惠及家人和后代。这是关于长久、传承和深深扎根的幸福。",
+      love: "感情进入了最稳定和成熟的阶段——家庭圆满、代际和睦。这段关系不仅属于你们两个人，它已经成为一个家族故事的一部分。",
+      career: "事业达到了可以传承的高度——建立了持久的品牌、公司或声誉。长期投资开始产生丰厚的复利回报。",
+      spiritual: "理解到真正的财富是能够代代相传的——智慧、价值观、爱的能力。你留给世界的不是金钱，而是你活过的方式。"
+    },
+    reversed: {
+      general: "家庭财产纠纷或传承问题带来困扰。也可能是追求表面的成功和地位而忽略了真正重要的人和关系。",
+      love: "家庭内部的矛盾影响了亲密关系——婆媳问题、财产争议或价值观的冲突。感情不只是两个人的事，家族的影响不可忽视。",
+      career: "家族企业出现问题，或者长期经营的事业面临传承危机。也可能是过于追求世俗成功而失去了生活的平衡。",
+      spiritual: "被家族的期望和传统所束缚，难以走自己的路。你可以尊重传承同时找到属于自己的表达方式。"
+    }
+  },
+  {
+    id: "pentacles-11",
+    number: 11,
+    name: "金币侍从",
+    nameEn: "Page of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["学习", "踏实", "规划", "潜力"],
+    symbol: "⬟",
+    upright: {
+      general: "以认真务实的态度开始一个新的学习或赚钱计划。虽然现在还在起步阶段，但你的认真和脚踏实地会让这颗种子长成大树。",
+      love: "对感情抱着认真而朴实的态度，可能正在慢慢了解一个人。这不是一见钟情的剧本，而是日久生情的开始。",
+      career: "新的技能学习或职业规划开始启动。适合入门课程、实习、新项目的启动阶段。你的勤奋和好学是最大的资本。",
+      spiritual: "以初学者的踏实态度进入灵性学习，不急不躁、一步一个脚印。好的根基决定了未来能建多高。"
+    },
+    reversed: {
+      general: "计划停留在想象阶段，缺乏实际行动。或者缺乏长远规划，只看眼前利益。也可能是对学习失去兴趣或中途放弃。",
+      love: "感情中太不成熟或太功利——要么不懂得经营，要么在计算得失。恋爱不是投资回报率的计算题。",
+      career: "缺乏职业规划或学习动力，在工作中得过且过。错过了提升自己的机会，因为觉得太辛苦或回报太慢。",
+      spiritual: "对灵性成长缺乏耐心，想要速成但世界上没有这种东西。如果连坚持都做不到，方向对了又有什么用？"
+    }
+  },
+  {
+    id: "pentacles-12",
+    number: 12,
+    name: "金币骑士",
+    nameEn: "Knight of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["稳健", "勤恳", "可靠", "坚持"],
+    symbol: "⬟",
+    upright: {
+      general: "以最稳健、最持久的方式推进目标。不求速度但求质量，像老牛一样坚定地耕耘。别人可能觉得你慢，但你知道——扎实的每一步都不会白费。",
+      love: "在感情中是最可靠的存在——不说花言巧语，但用实际行动证明一切。可能代表一个稳重、忠诚、虽不浪漫但非常踏实的伴侣。",
+      career: "以高度的责任心和执行力完成每一项任务，是团队中最靠谱的人。适合需要耐心、细致和长期坚持的工作。",
+      spiritual: "灵性修行中最不起眼但最有效的方式——日复一日的坚持。没有顿悟的戏剧性，只有持续积累带来的深层改变。"
+    },
+    reversed: {
+      general: "固执到了顽固的程度，拒绝任何变化和新方法。或者陷入无意义的重复，忙碌却毫无进展。也可能是变得懒惰、不愿承担责任。",
+      love: "在感情中过于无聊和缺乏激情，只有责任没有浪漫。也可能是太固执不愿为关系做出任何改变和调整。",
+      career: "工作方式僵化，抗拒创新和改变。效率低下但不愿意改进方法——「一直都是这样做的」不是不进步的理由。",
+      spiritual: "修行变成了刻板的仪式，失去了灵魂和活力。形式主义杀死了真正的灵性——偶尔打破常规，让新鲜空气进来。"
+    }
+  },
+  {
+    id: "pentacles-13",
+    number: 13,
+    name: "金币王后",
+    nameEn: "Queen of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["滋养", "务实", "富足", "温暖"],
+    symbol: "⬟",
+    upright: {
+      general: "以温暖而务实的方式照顾自己和身边的人，创造了一个舒适、富足的生活环境。你有能力把物质资源转化为温暖和安全感。",
+      love: "在感情中扮演着滋养者的角色，用关怀和实际行动让伴侣感到被爱。创造温馨的家庭氛围，是关系中最稳定的锚。",
+      career: "以成熟、稳健的方式管理财务和事业。擅长把资源最大化利用，在实际层面解决问题。你的可靠和能干让所有人都安心。",
+      spiritual: "大地母亲般的灵性——在照顾他人和日常生活中修行。你的灵性不在寺庙里，在你用心做的每一顿饭、布置的每一个角落里。"
+    },
+    reversed: {
+      general: "照顾他人到忽略了自己，或者过度操控以「为你好」的名义。也可能是物质上的挥霍或对家庭事务的忽视。",
+      love: "在感情中过度付出导致精疲力竭，或者用物质控制来维系关系。你自己也需要被照顾——不要总是扮演给予者。",
+      career: "工作与生活严重失衡，忙于赚钱而忽略了健康和家庭。也可能是财务管理出了问题，入不敷出。",
+      spiritual: "过于执着于物质舒适而忽略了心灵的需求，或者在照顾别人的过程中完全丢失了自己。你无法从空杯中倒出水来。"
+    }
+  },
+  {
+    id: "pentacles-14",
+    number: 14,
+    name: "金币国王",
+    nameEn: "King of Pentacles",
+    arcana: "minor",
+    suit: "pentacles",
+    suitCn: "金币",
+    element: "土",
+    keywords: ["富裕", "稳固", "慷慨", "掌控"],
+    symbol: "⬟",
+    upright: {
+      general: "在物质世界取得了最高成就——财务自由、事业成功、生活优渥。更重要的是，你用智慧和纪律维持着这一切，而非靠运气。",
+      love: "在感情中是最值得信赖的伴侣——稳定、慷慨、有担当。可能代表一个事业有成且顾家的人，用实际行动为家庭提供坚实的物质基础。",
+      career: "达到了事业的巅峰——可能是企业家、投资者或某个领域的权威。你的商业判断力和执行力已经被反复证明。适合做重大投资和长远决策。",
+      spiritual: "证明了灵性和物质不矛盾——你在世俗世界取得成功的同时保持了内在的正直和慷慨。真正的王者不仅富有，更懂得用财富创造价值。"
+    },
+    reversed: {
+      general: "被贪婪驱动，用金钱衡量一切人和事。或者虽然表面富有但内在不安，永远觉得不够多。也可能是财务管理失控，大厦将倾。",
+      love: "用金钱替代真正的情感连接——以为有钱就能维持关系。也可能遇到一个物质至上、情感冷漠的伴侣。有些东西是买不到的。",
+      career: "贪婪导致冒险过度，或者守成心态导致错失良机。也可能是事业成功但方式不道德——金钱的积累伴随着声誉的消耗。",
+      spiritual: "完全沉溺在物质世界中，把财富当作生命的全部意义。成功的代价如果是灵魂的麻木，这笔账划不划得来？"
+    }
+  }
+];
+
+
+// === Question Analyzer ===
+
+const QUESTION_CATEGORIES = {
+  love: {
+    keywords: ["爱情", "恋爱", "感情", "对象", "暗恋", "前任", "分手", "复合",
+      "结婚", "婚姻", "喜欢", "表白", "另一半", "男友", "女友", "男朋友", "女朋友",
+      "老公", "老婆", "暧昧", "桃花", "脱单", "恋人", "伴侣", "约会",
+      "相亲", "追", "在一起", "分开", "出轨", "冷战", "吵架", "和好"],
+    recommendedSpread: "loveSpread",
+    contextKey: "love"
+  },
+  career: {
+    keywords: ["工作", "事业", "职场", "升职", "加薪", "跳槽", "面试",
+      "创业", "合作", "项目", "老板", "同事", "前途", "发展",
+      "辞职", "offer", "转行", "考试", "学业", "考研", "考公",
+      "实习", "毕业", "论文", "成绩", "录取", "offer", "赚钱", "财运"],
+    recommendedSpread: "celticCross",
+    contextKey: "career"
+  },
+  timing: {
+    keywords: ["这个月", "本月", "下个月", "今年", "明年", "最近",
+      "什么时候", "多久", "时机", "近期", "这周", "下周", "月运"],
+    recommendedSpread: "monthlyEnergy",
+    contextKey: "general"
+  },
+  quick: {
+    keywords: ["是不是", "会不会", "能不能", "要不要", "该不该",
+      "今天", "明天", "运势", "有没有", "好不好"],
+    recommendedSpread: "single",
+    contextKey: "general"
+  },
+  spiritual: {
+    keywords: ["灵性", "修行", "内心", "方向", "人生", "意义",
+      "使命", "成长", "自我", "迷茫", "选择", "困惑", "压力",
+      "焦虑", "害怕", "纠结", "不知道", "怎么办", "出路"],
+    recommendedSpread: "celticCross",
+    contextKey: "spiritual"
+  }
+};
+
+function analyzeQuestion(questionText) {
+  const scores = {};
+
+  for (const [category, config] of Object.entries(QUESTION_CATEGORIES)) {
+    let score = 0;
+    for (const keyword of config.keywords) {
+      if (questionText.includes(keyword)) {
+        score += keyword.length >= 3 ? 2 : 1;
+      }
+    }
+    scores[category] = score;
+  }
+
+  const maxScore = Math.max(...Object.values(scores));
+
+  if (maxScore === 0) {
+    return {
+      category: "general",
+      recommendedSpread: "threeCard",
+      contextKey: "general"
+    };
+  }
+
+  const topCategory = Object.entries(scores)
+    .filter(([_, s]) => s === maxScore)
+    .map(([cat]) => cat)[0];
+
+  const config = QUESTION_CATEGORIES[topCategory];
+  return {
+    category: topCategory,
+    recommendedSpread: config.recommendedSpread,
+    contextKey: config.contextKey
+  };
+}
+
+
+// === Spreads ===
+
+const SPREADS = {
+  single: {
+    id: "single",
+    name: "单牌占卜",
+    description: "快速获得一个直接的答案或当下的指引",
+    cardCount: 1,
+    positions: [
+      { id: 0, name: "核心指引", description: "针对你问题的核心回答" }
+    ]
+  },
+
+  threeCard: {
+    id: "threeCard",
+    name: "时间之流",
+    description: "展现过去、现在、未来的完整时间线",
+    cardCount: 3,
+    positions: [
+      { id: 0, name: "过去", description: "影响当前局势的过去因素" },
+      { id: 1, name: "现在", description: "你当前的处境和状态" },
+      { id: 2, name: "未来", description: "事态最可能的发展方向" }
+    ]
+  },
+
+  loveSpread: {
+    id: "loveSpread",
+    name: "爱情牌阵",
+    description: "深入了解感情关系中双方的状态",
+    cardCount: 5,
+    positions: [
+      { id: 0, name: "你的内心", description: "你在这段关系中的真实感受" },
+      { id: 1, name: "对方态度", description: "对方对你或这段关系的态度" },
+      { id: 2, name: "关系现状", description: "你们之间目前的能量状态" },
+      { id: 3, name: "外在阻力", description: "阻碍你们关系发展的因素" },
+      { id: 4, name: "发展建议", description: "让关系走向更好的行动指引" }
+    ]
+  },
+
+  monthlyEnergy: {
+    id: "monthlyEnergy",
+    name: "月度能量",
+    description: "了解近期的整体能量走向和指引",
+    cardCount: 4,
+    positions: [
+      { id: 0, name: "本月主题", description: "这段时间的核心能量主题" },
+      { id: 1, name: "需要注意", description: "需要特别留意和警惕的事" },
+      { id: 2, name: "有利因素", description: "对你有帮助的力量和机遇" },
+      { id: 3, name: "行动建议", description: "最重要的行动方向指引" }
+    ]
+  },
+
+  celticCross: {
+    id: "celticCross",
+    name: "凯尔特十字",
+    description: "最经典全面的牌阵，深入剖析复杂问题",
+    cardCount: 10,
+    positions: [
+      { id: 0, name: "当前处境", description: "你目前面临的核心情况" },
+      { id: 1, name: "眼前挑战", description: "横亘在面前的主要障碍" },
+      { id: 2, name: "潜意识", description: "你内心深处的想法和感受" },
+      { id: 3, name: "过去根源", description: "导致当前局面的过去事件" },
+      { id: 4, name: "近期过去", description: "刚刚发生或正在消退的影响" },
+      { id: 5, name: "近期未来", description: "即将到来的发展和变化" },
+      { id: 6, name: "你的态度", description: "你对这件事的看法和心态" },
+      { id: 7, name: "外部环境", description: "周围人和环境对你的影响" },
+      { id: 8, name: "希望与恐惧", description: "你最期待又最害怕的结果" },
+      { id: 9, name: "最终结果", description: "事态最可能的最终走向" }
+    ]
+  }
+};
+
+function getSpread(spreadId) {
+  return SPREADS[spreadId] || SPREADS.threeCard;
+}
+
+function getAllSpreads() {
+  return Object.values(SPREADS);
+}
+
+
+// === Card Selector ===
+
+class CardSelector {
+  constructor(allCards, spread) {
+    this.spread = spread;
+    this.deck = this.shuffle([...allCards]);
+    this.currentPositionIndex = 0;
+    this.selectedCards = [];
+  }
+
+  shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+  }
+
+  getCurrentPosition() {
+    return this.spread.positions[this.currentPositionIndex];
+  }
+
+  getProgress() {
+    return {
+      current: this.currentPositionIndex + 1,
+      total: this.spread.cardCount
+    };
+  }
+
+  selectCard(deckIndex) {
+    const card = this.deck[deckIndex];
+    const isReversed = Math.random() < 0.3;
+
+    this.selectedCards.push({
+      card,
+      position: this.spread.positions[this.currentPositionIndex],
+      isReversed
+    });
+
+    this.deck.splice(deckIndex, 1);
+    this.currentPositionIndex++;
+
+    return {
+      card,
+      isReversed,
+      isComplete: this.currentPositionIndex >= this.spread.cardCount
+    };
+  }
+
+  getResults() {
+    return this.selectedCards;
+  }
+
+  getDeckSize() {
+    return this.deck.length;
+  }
+}
+
+
+// === Interpreter ===
+
+// ============================================================
+// 塔罗解读引擎 - 综合解读生成
+// ============================================================
+
+// === 丰富的连接语与解读模板 ===
+
+const POSITION_CARD_INSIGHTS = {
+  "过去": {
+    positive: [
+      "过去的经历为你积累了宝贵的经验和力量，这些都是你当下的资源。",
+      "回顾过去，你会发现那些看似偶然的经历其实都在为今天做铺垫。",
+      "过去种下的种子正在生根发芽，之前的付出并没有白费。"
+    ],
+    cautious: [
+      "过去某些未处理的问题仍在暗中影响着你，需要正视而非回避。",
+      "旧有的模式或信念可能还在束缚你，是时候审视哪些该放下了。",
+      "过去的伤痛或遗憾如果没有被真正疗愈，它们会以不同形式反复出现。"
+    ],
+    transformative: [
+      "过去经历的剧变虽然痛苦，但正是它塑造了今天更加坚韧的你。",
+      "曾经的崩塌和重建让你获得了重生的力量，这段经历是你最深的智慧来源。",
+      "过去的转折点虽然充满挑战，但它打开了你从未想象过的可能性。"
+    ]
+  },
+  "现在": {
+    positive: [
+      "你目前正处于一个充满潜力的位置，当下的能量支持你做出积极的选择。",
+      "此刻你内心的力量比你意识到的更加强大，信任自己现在的状态。",
+      "当前的局势正在向有利的方向发展，保持觉知和行动力。"
+    ],
+    cautious: [
+      "当下的处境需要你更加清醒和谨慎，不要被表面的平静所迷惑。",
+      "你目前可能正站在一个岔路口，每个选择都将带来截然不同的结果。",
+      "此刻的挑战是在考验你的耐心和判断力，不要急于做出反应。"
+    ],
+    transformative: [
+      "你正处于一个重要的转变期，旧的自我正在蜕变为新的版本。",
+      "当下的混乱和不确定恰恰说明深层的变化正在发生，这是成长的阵痛。",
+      "现在是你人生中的关键节点，你做出的每个选择都在定义未来的方向。"
+    ]
+  },
+  "未来": {
+    positive: [
+      "前方的道路充满光明和机遇，宇宙正在为你编织美好的可能性。",
+      "未来的能量显示事态将朝着积极的方向发展，你的努力会得到回报。",
+      "即将到来的发展会给你带来惊喜，保持开放的心态去迎接。"
+    ],
+    cautious: [
+      "未来的走向取决于你当下的选择和行动，现在的每一步都很关键。",
+      "前方可能出现一些需要你做好准备的挑战，提前规划会让你更从容。",
+      "未来的道路上有一些弯道，但只要保持清醒的头脑，你都能顺利通过。"
+    ],
+    transformative: [
+      "即将到来的变化会打破你现有的舒适区，但这恰恰是成长所需要的。",
+      "未来会有一个重要的转折点等着你，它将重新定义你的方向和目标。",
+      "前方的道路虽然充满未知，但每一次冒险都会让你离真实的自我更近。"
+    ]
+  }
+};
+
+const ELEMENT_INTERACTIONS = {
+  "火-火": "双重火元素的碰撞带来了极强的行动力和创造力，但也要注意不要过于冲动或燃烧殆尽。",
+  "火-水": "火与水的交融意味着激情与情感的碰撞。你需要在冲劲与感性之间找到平衡，既不压抑热情，也不忽视内心的声音。",
+  "火-风": "火借风势，行动力与思维的结合让你如虎添翼。灵感和执行力同时在线，抓住这个窗口期。",
+  "火-土": "火与土的结合提醒你将热情和理想落实到具体的行动上。光有激情不够，还需要脚踏实地的规划。",
+  "水-水": "双重水元素深化了情感的维度，你的直觉力和共情力在此刻特别敏锐。但也要注意不要陷入情绪的漩涡。",
+  "水-风": "水与风的互动让直觉和理性相互对话。倾听内心感受的同时，也用逻辑去验证你的判断。",
+  "水-土": "水与土的结合带来了情感的稳定和滋养。这是一个适合扎根和培育的时期，让感情在安全的土壤中生长。",
+  "风-风": "双重风元素让你的思维异常活跃，信息和灵感纷至沓来。但要小心分析过度导致行动瘫痪。",
+  "风-土": "思维与现实的碰撞，提醒你将想法付诸实践。最好的计划也需要执行才有价值。",
+  "土-土": "双重土元素强调了物质和现实层面的重要性。现在适合关注财务、健康和生活中实际的需求。"
+};
+
+const CARD_PAIR_INSIGHTS = {
+  "major-00+major-21": "愚者与世界的共同出现，象征着一个完整的生命循环。一段旅程正在结束，而新的冒险即将开始。你站在起点与终点的交汇处。",
+  "major-06+major-15": "恋人与恶魔的对照揭示了关系中爱与执着的张力。真正的爱是自由的选择，而非捆绑的依赖。审视你的关系中是否存在不健康的纠缠。",
+  "major-16+major-17": "塔与星星的组合是最具力量的重生信号——在最深的崩塌之后，最明亮的希望之光会照进来。允许旧的结构瓦解，因为更美好的东西正在被建造。",
+  "major-13+major-19": "死神与太阳的组合传达了强烈的信息：结束不是终结，而是崭新光明的前奏。黎明总在最深的黑夜之后到来。",
+  "major-02+major-18": "女祭司与月亮都指向你内心深处的直觉和潜意识。你的理性可能无法解答当前的问题，但如果你安静下来，内心深处的智慧会指引你。",
+  "major-03+major-04": "女皇与皇帝的同时出现代表着阴阳能量的平衡。你需要同时运用温柔的滋养力和坚定的执行力来处理当前的状况。",
+  "major-08+major-11": "力量与正义提醒你：真正的力量不在于控制，而在于内心的坚定与公正。面对挑战时，以勇气和正直作为你的武器。",
+  "major-09+major-12": "隐士与倒吊人都在邀请你暂停和向内看。这不是逃避，而是积蓄力量。有时候，不行动本身就是最有力的行动。",
+  "major-10+major-20": "命运之轮与审判的组合意味着重大的命运转折正在到来。这是宇宙给你的一次重新选择的机会，不要错过。",
+  "major-01+major-07": "魔术师与战车的组合赋予你极强的创造力和推进力。你拥有把想法变成现实的所有工具，现在需要的只是决心和行动。"
+};
+
+const NUMBER_MEANINGS = {
+  1: "新的开始和原始能量",
+  2: "选择、平衡与合作",
+  3: "创造、表达与成长",
+  4: "稳定、结构与基础",
+  5: "变化、冲突与挑战",
+  6: "和谐、调整与责任",
+  7: "反思、探索与内省",
+  8: "力量、掌控与成就",
+  9: "完成、智慧与接近终点",
+  10: "圆满、结束与新循环的开始"
+};
+
+const SUIT_DEEP_THEMES = {
+  wands: {
+    name: "权杖",
+    element: "火",
+    core: "权杖牌代表你的意志力、热情和创造性能量。它们关乎你如何点燃内心的火焰，并将灵感转化为行动。",
+    dominant: "权杖能量的主导说明你当前最需要关注的是行动力和方向感。你的内在之火正在燃烧——问题是，它在照亮道路还是在失控蔓延？学会驾驭而非压制这股热情。",
+    advice: "将你的热情聚焦到一两个最重要的目标上，分散的火焰无法熔炼任何东西。"
+  },
+  cups: {
+    name: "圣杯",
+    element: "水",
+    core: "圣杯牌代表你的情感世界、人际关系和直觉感知。它们揭示内心深处的感受和灵魂的渴望。",
+    dominant: "圣杯能量的主导意味着情感是目前最核心的议题。无论你的问题表面上关于什么，本质都在于你内心的感受和情感需求。不要试图用理性分析来处理一个需要用心去感受的问题。",
+    advice: "给自己空间去真实地感受，不要评判自己的情绪。接纳是疗愈的第一步。"
+  },
+  swords: {
+    name: "宝剑",
+    element: "风",
+    core: "宝剑牌代表你的思维模式、沟通方式和面对真相的勇气。它们关乎你如何思考、如何表达，以及如何面对不愿承认的事实。",
+    dominant: "宝剑能量的主导提示你当前的核心挑战在思维层面。你可能陷入了某种思维困局，或者有一个不愿面对的真相。宝剑虽然锋利，但它的目的不是伤害，而是切断那些束缚你的迷雾和谎言。",
+    advice: "诚实面对自己和他人。逃避真相只会让问题变得更复杂，而直面它往往会带来意想不到的解脱。"
+  },
+  pentacles: {
+    name: "金币",
+    element: "土",
+    core: "金币牌代表你的物质世界、身体健康和生活的实际层面。它们关乎你如何与物质世界互动，以及如何建立安全感。",
+    dominant: "金币能量的主导说明现实和物质层面是你当前最需要关注的维度。无论是财务状况、工作环境还是身体健康，都需要你用脚踏实地的态度去处理。灵性的成长也需要稳固的物质基础。",
+    advice: "一步一步来，不要好高骛远。最伟大的成就都建立在日复一日的踏实行动之上。"
+  }
+};
+
+const REVERSAL_DEPTH = {
+  few: [
+    "少量逆位牌的出现提示你注意某些细微的内在障碍。它们不是大问题，但如果忽视，可能会逐渐累积。",
+    "逆位牌像一面镜子，映照出你潜意识中可能忽略的部分。花些时间与它们对话。"
+  ],
+  half: [
+    "正逆位各半的牌面呈现了一种动态的平衡——你正处于内在转化的过程中。旧的能量在退去，新的能量在进入，允许这个过程自然发生。",
+    "这样的正逆位分布说明你同时面对着机遇和挑战。关键不在于外在条件，而在于你如何回应每一个出现在面前的状况。"
+  ],
+  many: [
+    "大量逆位牌的出现是一个重要信号：你的内在世界正在经历深层的重组。表面的困难实际上是灵魂在推动你面对那些长期回避的课题。这不是惩罚，而是成长的邀请。",
+    "当如此多的牌以逆位出现时，宇宙在告诉你：外在的努力暂时无法推动事情前进，因为真正需要改变的在内部。向内看，找到那个卡住的结——解开它，一切都会开始流动。"
+  ],
+  none: [
+    "所有牌都以正位出现，这是极为少见的顺畅能量！宇宙在全力支持你当前的方向。你的内在和外在是一致的，行动和意图是对齐的。抓住这个能量窗口，大胆前行。",
+    "全正位的牌面像一条畅通的河流——能量在自由地流动。你不需要强迫任何事情发生，只需要顺着这股力量的方向前行。"
+  ]
+};
+
+const ARCHETYPE_STORIES = {
+  "major-00": { archetype: "纯真的探索者", lesson: "放下恐惧，拥抱未知" },
+  "major-01": { archetype: "创造的使者", lesson: "你拥有将想法变为现实的力量" },
+  "major-02": { archetype: "直觉的守护者", lesson: "倾听沉默中的智慧" },
+  "major-03": { archetype: "丰盛的母亲", lesson: "允许自己接受和给予爱与滋养" },
+  "major-04": { archetype: "秩序的建造者", lesson: "在混乱中建立结构和边界" },
+  "major-05": { archetype: "传统的导师", lesson: "从传承中汲取智慧，但不被教条束缚" },
+  "major-06": { archetype: "灵魂的选择", lesson: "跟随心的方向，做出真正属于自己的决定" },
+  "major-07": { archetype: "意志的驾驭者", lesson: "用坚定的决心驾驭内外的力量前行" },
+  "major-08": { archetype: "温柔的力量", lesson: "真正的强大来自内心的平静而非外在的控制" },
+  "major-09": { archetype: "独行的智者", lesson: "向内寻找答案，孤独是通往智慧的路径" },
+  "major-10": { archetype: "命运的转盘", lesson: "接受生命的起伏，唯一不变的就是变化" },
+  "major-11": { archetype: "真相的天秤", lesson: "公正地审视一切，包括自己的行为" },
+  "major-12": { archetype: "悬浮的觉醒者", lesson: "换一个角度看世界，放弃控制反而获得自由" },
+  "major-13": { archetype: "终结与重生", lesson: "勇敢地结束已经死去的一切，为新生腾出空间" },
+  "major-14": { archetype: "平衡的炼金师", lesson: "在两极之间找到中道，耐心调和冲突的力量" },
+  "major-15": { archetype: "阴影的面具", lesson: "直面你的恐惧和执念，它们只有在黑暗中才有力量" },
+  "major-16": { archetype: "雷电的洗礼", lesson: "虚假的结构必须倒塌，真实才能从废墟中站起" },
+  "major-17": { archetype: "夜空的指引", lesson: "最黑暗的时刻之后，希望之星永远在闪耀" },
+  "major-18": { archetype: "月下的迷途", lesson: "穿越恐惧和幻象的迷雾，信任内心深处的声音" },
+  "major-19": { archetype: "光明的庆典", lesson: "拥抱喜悦和生命力，你值得拥有阳光下的幸福" },
+  "major-20": { archetype: "灵魂的召唤", lesson: "听从更高的呼唤，做出改变一生的觉醒" },
+  "major-21": { archetype: "圆满的舞者", lesson: "一切经历都在为你编织完整的人生画卷" }
+};
+
+// === 工具函数 ===
+
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function getCardTone(card, isReversed) {
+  if (isReversed) return "cautious";
+  const positiveCards = ["major-00", "major-01", "major-03", "major-06", "major-08",
+    "major-10", "major-14", "major-17", "major-19", "major-21"];
+  const transformCards = ["major-12", "major-13", "major-16", "major-20"];
+  if (positiveCards.includes(card.id)) return "positive";
+  if (transformCards.includes(card.id)) return "transformative";
+  if (card.arcana === "minor") {
+    if (card.number >= 1 && card.number <= 4) return "positive";
+    if (card.number === 5) return "cautious";
+    if (card.number >= 6 && card.number <= 9) return "positive";
+    if (card.number === 10) return "transformative";
+  }
+  return "cautious";
+}
+
+function getElementKey(e1, e2) {
+  const order = ["火", "水", "风", "土"];
+  const sorted = [e1, e2].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  return `${sorted[0]}-${sorted[1]}`;
+}
+
+function getSuitCn(suit) {
+  return { wands: "权杖", cups: "圣杯", swords: "宝剑", pentacles: "金币" }[suit] || suit;
+}
+
+// === 主解读函数 ===
+
+function generateReading(question, category, selectedCards, spread) {
+  const opening = generateOpening(question, category);
+  const cardReadings = selectedCards.map((sc, i, all) =>
+    generateCardReading(sc, category, i, all)
+  );
+  const synthesis = generateSynthesis(selectedCards, category, question, spread);
+  const advice = generateAdvice(selectedCards, category, question);
+
+  return { opening, cardReadings, synthesis, advice };
+}
+
+// === 开场白 ===
+
+function generateOpening(question, category) {
+  const openers = {
+    love: [
+      `关于你的感情问题「${question}」，塔罗牌为你揭开了情感能量的面纱：`,
+      `你带着关于爱的疑问「${question}」来到这里。让我们看看塔罗牌为你的情感世界展现了怎样的图景：`
+    ],
+    career: [
+      `关于你的事业问题「${question}」，塔罗牌展现了一幅关于你职业道路的能量地图：`,
+      `你对事业的困惑「${question}」已被塔罗牌接收。以下是它为你呈现的指引：`
+    ],
+    timing: [
+      `关于你询问的时间能量「${question}」，牌面呈现了近期的能量走势和节奏：`,
+      `你想了解的时机「${question}」，塔罗牌从宇宙的时间线中撷取了以下信息：`
+    ],
+    spiritual: [
+      `关于你内心的探索「${question}」，塔罗牌传递了来自灵魂深处的回响：`,
+      `你的灵魂在追问「${question}」，让我们倾听塔罗牌带来的内在智慧：`
+    ],
+    quick: [
+      `关于「${question}」，塔罗牌给出了直接而有力的回应：`,
+      `你的问题「${question}」简单而直接，塔罗牌的回答同样清晰：`
+    ],
+    general: [
+      `关于你的问题「${question}」，塔罗牌编织了一段富有深意的故事：`,
+      `你带着疑问「${question}」走近塔罗。每一张翻开的牌都是宇宙给你的回信：`
+    ]
+  };
+  const list = openers[category] || openers.general;
+  return pickRandom(list);
+}
+
+// === 单牌解读（大幅丰富） ===
+
+function generateCardReading(selectedCard, category, index, allCards) {
+  const { card, position, isReversed } = selectedCard;
+  const contextKey = category === "quick" ? "general" : category;
+  const meaning = isReversed
+    ? (card.reversed[contextKey] || card.reversed.general)
+    : (card.upright[contextKey] || card.upright.general);
+
+  const tone = getCardTone(card, isReversed);
+  const orientationText = isReversed ? "逆位" : "正位";
+
+  // 构建丰富的解读
+  const parts = [];
+
+  // 第一层：牌位 + 牌面基本信息
+  parts.push(`在「${position.name}」的位置上，出现了${orientationText}的「${card.name}」。`);
+
+  // 第二层：核心牌义（来自数据）
+  parts.push(meaning);
+
+  // 第三层：牌位与牌面的交互解读
+  const posInsights = POSITION_CARD_INSIGHTS[position.name];
+  if (posInsights && posInsights[tone]) {
+    parts.push(pickRandom(posInsights[tone]));
+  }
+
+  // 第四层：大阿卡纳的原型故事
+  if (card.arcana === "major" && ARCHETYPE_STORIES[card.id]) {
+    const story = ARCHETYPE_STORIES[card.id];
+    if (isReversed) {
+      parts.push(`「${card.name}」的原型是「${story.archetype}」——逆位时，它的课题「${story.lesson}」正是你当前被卡住的地方。这张牌邀请你反思：是什么阻碍了你去拥抱这个课题？`);
+    } else {
+      parts.push(`「${card.name}」承载着「${story.archetype}」的原型能量，它的核心课题是：${story.lesson}。这股力量正在你的生活中活跃地运作。`);
+    }
+  }
+
+  // 第五层：小阿卡纳的数字与花色意义
+  if (card.arcana === "minor") {
+    const numMeaning = NUMBER_MEANINGS[card.number];
+    if (numMeaning && card.number <= 10) {
+      parts.push(`${getSuitCn(card.suit)}${numberToChinese(card.number)}的数字能量代表「${numMeaning}」。结合${getSuitCn(card.suit)}的${card.element}元素特质，${generateNumberSuitCombo(card, isReversed)}`);
+    }
+  }
+
+  // 第六层：与相邻牌的关系（如果有的话）
+  if (allCards.length > 1) {
+    const adjacentInsight = generateAdjacentInsight(selectedCard, index, allCards);
+    if (adjacentInsight) {
+      parts.push(adjacentInsight);
+    }
+  }
+
+  const interpretation = parts.join("\n\n");
+
+  return {
+    positionName: position.name,
+    positionDesc: position.description,
+    cardName: card.name,
+    cardSymbol: card.symbol || "✦",
+    isReversed,
+    keywords: card.keywords,
+    meaning,
+    interpretation
+  };
+}
+
+function numberToChinese(num) {
+  return ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"][num] || String(num);
+}
+
+function generateNumberSuitCombo(card, isReversed) {
+  const combos = {
+    wands: {
+      low: isReversed ? "你的创造力和行动力可能遇到了阻滞，检查是什么在消耗你的热情。" : "创造的火种已经被点燃，顺着灵感的方向大胆行动。",
+      mid: isReversed ? "项目或目标推进过程中遇到了外部阻力或内在的倦怠，重新评估你的动力来源。" : "你正在热情与行动中找到节奏，保持这种势头继续推进。",
+      high: isReversed ? "背负了太多责任或承诺，过度消耗导致精力不济。学会说不，保护你的能量。" : "经过持续的努力，你正在接近目标。成果即将显现，坚持住。"
+    },
+    cups: {
+      low: isReversed ? "情感上的新开始被犹豫或恐惧所阻碍，内心有未被表达的感受需要释放。" : "一股新鲜的情感能量正在涌入你的生活，敞开心扉去接收。",
+      mid: isReversed ? "情感关系中的失衡或误解需要被正视，逃避只会让裂痕加深。" : "情感世界趋于和谐，你与周围人的连接正在加深和美化。",
+      high: isReversed ? "情感上的疲惫和失望可能让你想要封闭自己，但孤立不是答案。" : "深层的情感满足和灵魂的喜悦正在到来，你的内心正在被爱填满。"
+    },
+    swords: {
+      low: isReversed ? "思维的清晰被焦虑或自我怀疑蒙上了阴影，避免在混乱中做出重要决定。" : "头脑异常清晰，这是做出理性决策和表达真实想法的好时机。",
+      mid: isReversed ? "沟通中的障碍或信息不对称正在制造麻烦，确保你掌握了完整的真相再做判断。" : "你正在学会更加精准地表达自己，真相虽然有时让人不适，但它会带来解脱。",
+      high: isReversed ? "过度的思虑和焦虑正在折磨你的内心，你的头脑需要休息而非更多分析。" : "经历了思维的洗礼，你获得了深刻的洞察力。这份清明是你最珍贵的武器。"
+    },
+    pentacles: {
+      low: isReversed ? "物质层面的新机会因准备不足或缺乏信心而可能被错过，务实地评估你的资源。" : "新的物质机遇或财务可能性正在出现，用脚踏实地的态度去把握。",
+      mid: isReversed ? "工作与生活的平衡被打破，可能过于关注物质而忽略了其他维度的需求。" : "你在物质和实际层面正在建立稳固的基础，每一分付出都在积累价值。",
+      high: isReversed ? "物质上的困境或安全感的缺失需要被正视，重新审视你与金钱和资源的关系。" : "长期的积累正在结出果实，物质上的丰盛和安全感正在被实现。"
+    }
+  };
+
+  const suit = combos[card.suit];
+  if (!suit) return "";
+  const level = card.number <= 3 ? "low" : card.number <= 7 ? "mid" : "high";
+  return suit[level];
+}
+
+function generateAdjacentInsight(selectedCard, index, allCards) {
+  if (index === 0 && allCards.length > 1) {
+    const next = allCards[index + 1];
+    if (selectedCard.card.element && next.card.element) {
+      const key = getElementKey(selectedCard.card.element, next.card.element);
+      if (ELEMENT_INTERACTIONS[key]) {
+        return `值得注意的是，这张牌与下一个位置「${next.position.name}」的牌形成了${selectedCard.card.element}与${next.card.element}的元素互动：${ELEMENT_INTERACTIONS[key]}`;
+      }
+    }
+  }
+
+  // 检查特殊牌对组合
+  if (allCards.length > 1) {
+    for (let i = 0; i < allCards.length; i++) {
+      if (i === index) continue;
+      const other = allCards[i];
+      const pairKey1 = `${selectedCard.card.id}+${other.card.id}`;
+      const pairKey2 = `${other.card.id}+${selectedCard.card.id}`;
+      const insight = CARD_PAIR_INSIGHTS[pairKey1] || CARD_PAIR_INSIGHTS[pairKey2];
+      if (insight && index < i) {
+        return `✦ 特殊牌对共振 ✦ ${insight}`;
+      }
+    }
+  }
+
+  return null;
+}
+
+// === 综合解读（大幅丰富） ===
+
+function generateSynthesis(selectedCards, category, question, spread) {
+  const parts = [];
+  const totalCount = selectedCards.length;
+  const majorCount = selectedCards.filter(sc => sc.card.arcana === "major").length;
+  const minorCount = totalCount - majorCount;
+  const reversedCount = selectedCards.filter(sc => sc.isReversed).length;
+
+  // 1. 大小阿卡纳比例分析
+  if (totalCount > 1) {
+    if (majorCount === totalCount) {
+      parts.push("所有牌都是大阿卡纳！这在塔罗占卜中极为罕见，意味着你当前面临的不是日常的小事，而是灵魂层面的重大课题。命运的力量正在强烈地运作，你正站在人生的十字路口。这次占卜的信息格外重要，请认真对待每一张牌传递的智慧。");
+    } else if (majorCount >= Math.ceil(totalCount * 0.6)) {
+      parts.push(`${totalCount}张牌中有${majorCount}张是大阿卡纳，这个比例说明你当前的状况涉及人生的重要课题。这不是一个简单的日常问题，而是关乎你灵魂成长和生命方向的关键时刻。大牌的密集出现意味着更高层面的力量在参与——信任这个过程，但也要为重大的变化做好准备。`);
+    } else if (majorCount === 0 && totalCount > 2) {
+      parts.push("全部是小阿卡纳牌，这意味着你当前面对的更多是日常生活层面的议题。虽然不涉及灵魂层面的重大转变，但这些「小事」恰恰是构成生活质量的基石。专注于实际的行动和具体的改善，比追求宏大的意义更有价值。");
+    }
+  }
+
+  // 2. 逆位分析
+  if (totalCount > 1) {
+    const ratio = reversedCount / totalCount;
+    if (reversedCount === 0) {
+      parts.push(pickRandom(REVERSAL_DEPTH.none));
+    } else if (ratio > 0.6) {
+      parts.push(pickRandom(REVERSAL_DEPTH.many));
+    } else if (ratio >= 0.4) {
+      parts.push(pickRandom(REVERSAL_DEPTH.half));
+    } else if (reversedCount >= 1) {
+      parts.push(pickRandom(REVERSAL_DEPTH.few));
+    }
+  }
+
+  // 3. 花色能量分析
+  const suitCounts = {};
+  selectedCards.forEach(sc => {
+    if (sc.card.suit) {
+      suitCounts[sc.card.suit] = (suitCounts[sc.card.suit] || 0) + 1;
+    }
+  });
+
+  const suitEntries = Object.entries(suitCounts).sort(([, a], [, b]) => b - a);
+  if (suitEntries.length > 0) {
+    const [topSuit, topCount] = suitEntries[0];
+    const suitInfo = SUIT_DEEP_THEMES[topSuit];
+    if (topCount >= Math.ceil(totalCount * 0.4) && suitInfo) {
+      parts.push(suitInfo.dominant);
+    } else if (suitEntries.length >= 3) {
+      parts.push("牌面中出现了多种花色的混合——权杖的行动力、圣杯的情感、宝剑的思考、金币的务实在你的生活中同时发挥着作用。你当前面对的状况是多维度的，需要从不同角度综合考量，而不是只用一种方式去应对。");
+    }
+  }
+
+  // 4. 元素互动分析
+  const elements = selectedCards.map(sc => sc.card.element).filter(Boolean);
+  const elementCounts = {};
+  elements.forEach(e => { elementCounts[e] = (elementCounts[e] || 0) + 1; });
+  const elementEntries = Object.entries(elementCounts).sort(([, a], [, b]) => b - a);
+
+  if (elementEntries.length >= 2 && totalCount > 2) {
+    const [el1] = elementEntries[0];
+    const [el2] = elementEntries[1];
+    const key = getElementKey(el1, el2);
+    if (ELEMENT_INTERACTIONS[key]) {
+      parts.push(`从元素能量来看，${el1}与${el2}是这次占卜中最突出的两股力量。${ELEMENT_INTERACTIONS[key]}`);
+    }
+  }
+
+  // 5. 数字模式分析
+  if (totalCount >= 3) {
+    const numbers = selectedCards.filter(sc => sc.card.arcana === "minor" && sc.card.number <= 10).map(sc => sc.card.number);
+    if (numbers.length >= 2) {
+      const ascending = numbers.every((n, i) => i === 0 || n >= numbers[i - 1]);
+      const descending = numbers.every((n, i) => i === 0 || n <= numbers[i - 1]);
+      if (ascending && numbers[numbers.length - 1] - numbers[0] >= 3) {
+        parts.push("数字呈现出递增的趋势，这代表能量在逐步上升和积累。你正处于一个成长和发展的阶段，每一步都在为更大的突破做准备。保持耐心，力量在积蓄。");
+      } else if (descending && numbers[0] - numbers[numbers.length - 1] >= 3) {
+        parts.push("数字呈现递减的趋势，暗示某个周期正在走向收尾和沉淀。这不是衰退，而是从高峰向平稳过渡的自然过程。利用这段时期整理和巩固你已经获得的成果。");
+      }
+
+      const repeatedNums = {};
+      numbers.forEach(n => { repeatedNums[n] = (repeatedNums[n] || 0) + 1; });
+      const doubled = Object.entries(repeatedNums).filter(([, c]) => c >= 2);
+      if (doubled.length > 0) {
+        const [num] = doubled[0];
+        const numName = NUMBER_MEANINGS[num];
+        if (numName) {
+          parts.push(`数字${numberToChinese(parseInt(num))}重复出现，强化了「${numName}」这个主题。宇宙在反复强调这个信息——这正是你当前最需要领悟的功课。`);
+        }
+      }
+    }
+  }
+
+  // 6. 重复关键词分析
+  const allKeywords = selectedCards.flatMap(sc => sc.card.keywords);
+  const keywordFreq = {};
+  allKeywords.forEach(kw => { keywordFreq[kw] = (keywordFreq[kw] || 0) + 1; });
+  const repeatedKeywords = Object.entries(keywordFreq)
+    .filter(([, count]) => count >= 2)
+    .sort(([, a], [, b]) => b - a)
+    .map(([kw]) => kw);
+
+  if (repeatedKeywords.length > 0) {
+    parts.push(`在所有牌的关键词中，「${repeatedKeywords.slice(0, 3).join("」「")}」反复出现。这不是巧合——当同一个信息从不同角度反复呈现时，它就是你当前最核心的课题。把注意力集中在这些主题上，你会找到解开困局的关键。`);
+  }
+
+  // 7. 牌阵叙事弧线（适用于多牌阵）
+  if (totalCount >= 3) {
+    const narrative = generateNarrativeArc(selectedCards);
+    if (narrative) {
+      parts.push(narrative);
+    }
+  }
+
+  if (parts.length === 0) {
+    parts.push("牌面呈现了多元的能量组合，说明你当前面对的状况涉及生活的多个层面。需要综合考虑各方面因素，找到那个把所有线索串联起来的核心主题。");
+  }
+
+  return parts.join("\n\n");
+}
+
+function generateNarrativeArc(selectedCards) {
+  const first = selectedCards[0];
+  const last = selectedCards[selectedCards.length - 1];
+
+  const firstTone = getCardTone(first.card, first.isReversed);
+  const lastTone = getCardTone(last.card, last.isReversed);
+
+  if (firstTone === "cautious" && lastTone === "positive") {
+    return `从整体叙事来看，牌阵呈现了一个从挑战走向光明的弧线。开头「${first.position.name}」位置的「${first.card.name}」揭示了困难和阻碍，但结尾「${last.position.name}」位置的「${last.card.name}」指向了积极的方向。这个故事在告诉你：当前的困难是暂时的，只要你持续面对和行动，转机就在前方。`;
+  } else if (firstTone === "positive" && lastTone === "cautious") {
+    return `牌阵的叙事从积极的「${first.card.name}」（${first.position.name}）开始，却在「${last.card.name}」（${last.position.name}）处发出了警示。这并非预示失败，而是提醒你：好的开端需要谨慎地维护。不要因为开局顺利就放松警惕，中途的每一个选择都在影响最终的结果。`;
+  } else if (firstTone === "cautious" && lastTone === "cautious") {
+    return `牌阵从头到尾都带有谨慎的色彩——这不是宇宙在泼冷水，而是在说：这个时期需要你更深的觉察和耐心。急于求成反而会让事情更加复杂，放慢节奏，一步步扎实地走。`;
+  } else if (firstTone === "positive" && lastTone === "positive") {
+    return `整个牌阵从「${first.card.name}」到「${last.card.name}」都散发着积极的能量，这是一个非常好的信号。宇宙在告诉你：你目前的方向是正确的，继续保持信心和行动力。好运正在汇聚，只需要你继续做你正在做的事情。`;
+  }
+
+  return null;
+}
+
+// === 建议（大幅丰富） ===
+
+function generateAdvice(selectedCards, category, question) {
+  const parts = [];
+  const totalCount = selectedCards.length;
+  const lastCard = selectedCards[selectedCards.length - 1];
+  const firstCard = selectedCards[0];
+
+  // 1. 基于问题类型的深度建议
+  parts.push(generateCategoryAdvice(selectedCards, category));
+
+  // 2. 基于关键牌面的具体建议
+  const majorCards = selectedCards.filter(sc => sc.card.arcana === "major");
+  if (majorCards.length > 0) {
+    const keyMajor = majorCards[majorCards.length - 1];
+    const story = ARCHETYPE_STORIES[keyMajor.card.id];
+    if (story) {
+      if (keyMajor.isReversed) {
+        parts.push(`「${keyMajor.card.name}」作为大牌在你的牌阵中留下了深刻的印记。它逆位出现，说明「${story.lesson}」这个课题正在以一种阻碍的方式影响你。具体的行动建议：花时间反思这个主题在你生活中的表现，找到那个让你感到"卡住"的具体情境，然后小步尝试去突破它。`);
+      } else {
+        parts.push(`「${keyMajor.card.name}」作为「${story.archetype}」的化身出现在你的牌阵中，传递着「${story.lesson}」的智慧。将这个课题作为你近期行动的北极星——在每个需要做选择的时刻，问自己：哪个选项更接近这个方向？`);
+      }
+    }
+  }
+
+  // 3. 花色主导的实操建议
+  const suitCounts = {};
+  selectedCards.forEach(sc => {
+    if (sc.card.suit) {
+      suitCounts[sc.card.suit] = (suitCounts[sc.card.suit] || 0) + 1;
+    }
+  });
+  const topSuit = Object.entries(suitCounts).sort(([, a], [, b]) => b - a)[0];
+  if (topSuit) {
+    const suitInfo = SUIT_DEEP_THEMES[topSuit[0]];
+    if (suitInfo) {
+      parts.push(suitInfo.advice);
+    }
+  }
+
+  // 4. 最终总结
+  const reversedCount = selectedCards.filter(sc => sc.isReversed).length;
+  if (reversedCount > totalCount / 2) {
+    parts.push("最后，逆位牌的集中出现提醒你：答案在内不在外。在采取任何外在行动之前，先给自己一段安静的时间，和内心进行一次真诚的对话。当内在理清了，外在的路自然会显现。");
+  } else if (reversedCount === 0 && totalCount > 1) {
+    parts.push("全正位的能量是一份来自宇宙的鼓励。此刻你的内在与外在是一致的，行动力和直觉都在线。不要犹豫，现在就是行动的最佳时机。");
+  }
+
+  return parts.join("\n\n");
+}
+
+function generateCategoryAdvice(selectedCards, category) {
+  const hasPositiveOutcome = !selectedCards[selectedCards.length - 1].isReversed;
+  const majorNames = selectedCards.filter(sc => sc.card.arcana === "major").map(sc => sc.card.name);
+
+  const adviceMap = {
+    love: {
+      positive: [
+        "在感情方面，牌面整体传递着温暖和希望的信息。无论你目前是在寻找爱情还是经营关系，最重要的是保持真实——不要为了取悦对方而隐藏真实的自己。真正对的人会被真实的你所吸引。同时也记得：爱情不只是找到对的人，更是成为一个懂得爱也值得被爱的人。",
+        "感情的能量正在流动和更新。如果你正在犹豫要不要表达心意或做出改变，牌面鼓励你勇敢一些。感情中最大的遗憾往往不是被拒绝，而是从未开口。但勇敢不等于鲁莽——表达你的感受，然后给对方和你自己时间去消化和回应。"
+      ],
+      cautious: [
+        "感情方面需要你慢下来。当前的局势可能不如表面看起来那么简单，有些你没注意到的细节正在影响关系的走向。建议你：①先理清自己真正的需求和底线；②和对方进行一次坦诚但温和的对话；③不要在情绪激动时做出重大的感情决定。最好的关系建立在两个完整的人之间，而非两个互相依赖的人之间。",
+        "感情中目前存在一些需要面对的课题。可能是沟通的问题，可能是信任的裂缝，也可能是你们对未来的期望不够一致。牌面建议你不要回避这些问题，但也不要试图一次解决所有事。选一个最核心的问题，用理解而非指责的方式去处理它。"
+      ]
+    },
+    career: {
+      positive: [
+        "事业方面，宇宙正在为你创造有利的条件。你之前的付出和积累正在被看见，机会可能以意想不到的方式到来。具体建议：①持续提升核心竞争力，但不要闷头苦干——让别人看到你的价值同样重要；②关注行业的趋势变化，提前布局；③人脉在这个阶段特别重要，主动拓展你的专业网络。",
+        "你在事业上正处于一个上升期或机遇期。牌面鼓励你大胆但有策略地行动。不要等到一切准备完美才出手——80%的准备加上100%的执行力，胜过100%的准备但0%的行动。同时确保你追求的方向是你真正想要的，而非别人期望你走的路。"
+      ],
+      cautious: [
+        "事业方面需要策略性的耐心。当前可能不是大举扩张或冒险的时期，但也不意味着什么都不做。建议你：①巩固现有成果和人脉关系；②利用这段时期学习新技能或深化专业知识；③仔细评估每一个看似诱人的机会，分辨哪些是真正的机遇，哪些只是分散精力的诱饵。记住：有时候最有力的策略是等待。",
+        "职场中的挑战需要你调整策略而非加大力度。如果同样的方法一直没有带来预期的结果，那不是你不够努力，而是方向可能需要调整。退一步看看全局：你的精力是否分散在太多事情上？你是否在用自己不擅长的方式与人竞争？找到你真正的优势赛道。"
+      ]
+    },
+    spiritual: {
+      positive: [
+        "你的内心正在经历一场安静但深刻的变化。那些困惑和迷茫其实是灵魂在升级的信号——就像蛇蜕皮之前的不适，旧的皮肤已经不再合身。建议你：①减少外在的噪音，给自己更多独处的时间；②尝试写日记或冥想，与内心建立更深的连接；③不必急着找到所有答案，有时候「安住在不确定中」本身就是最深的修行。你正在成为更真实的自己，这个过程需要耐心和自我慈悲。",
+        "灵魂的探索没有标准答案，但牌面告诉你：你走在正确的路上。那些让你感到共鸣的直觉、那些在安静时刻浮现的感悟，都是来自内在智慧的回音。信任它们。同时也记得：灵性的成长不是逃离现实世界，而是带着觉知去深入地活在其中。"
+      ],
+      cautious: [
+        "内心的迷茫可能让你感到不安，但请知道：这份不安本身就是觉醒的开始。不再满足于自动驾驶的生活，开始追问「这一切的意义是什么」——这是勇气，不是软弱。建议你：①不要急于给自己贴标签或找到「人生使命」，允许答案在适当的时候自然浮现；②关注你的身体感受——情绪和直觉常常通过身体向你传达信息；③找一个你信任的人聊聊，倾诉本身就是疗愈的过程。",
+        "你可能正在经历一段「暗夜灵魂」的时期——旧的信念体系正在瓦解，但新的还没有建立起来。这个中间地带确实让人不舒服，但它是转化的必经之路。不要试图用忙碌来逃避这种感受，也不要强迫自己「想开了」。允许悲伤、困惑和愤怒的存在，它们都是你灵魂诚实的表达。"
+      ]
+    },
+    general: {
+      positive: [
+        "综合来看，你当前的整体状况是积极的。宇宙正在支持你的方向，你的内在力量也在被激活。具体建议：①信任你的直觉判断——当理性分析和内心感受给出不同的答案时，先听听心的声音；②把精力集中在你能控制的事情上，放下那些超出你影响范围的担忧；③保持行动但不要过度紧绷，最好的状态是「积极而放松」的——全力以赴但不执着于结果。",
+        "牌面呈现的整体图景是令人振奋的。你可能即将迎来一个积极的变化或好消息。在此之前，确保你已经做好了准备：清理那些不再服务于你的旧习惯、旧关系、旧思维模式，为新的可能性腾出空间。"
+      ],
+      cautious: [
+        "当前的处境需要你更加清醒和有策略。牌面没有给出简单的「是」或「否」，而是在说：情况比你想的更复杂，需要更全面的考量。建议你：①列出当前局势中所有相关的因素和人物，看看有没有你遗漏的变量；②不要被紧迫感裹挟——大多数看似紧急的事情其实没有你以为的那么急；③征求一个你信任的人的意见，局外人的视角有时比当事人更清晰。",
+        "牌面提示你现在需要的不是更多的行动，而是更深的理解。在做出下一步之前，确保你真正理解了当前局势的全貌。有时候我们急于解决问题，反而没有花足够的时间去理解问题本身。理解清楚了，解决方案自然会出现。"
+      ]
+    }
+  };
+
+  const catAdvice = adviceMap[category] || adviceMap.general;
+  const toneKey = hasPositiveOutcome ? "positive" : "cautious";
+  return pickRandom(catAdvice[toneKey]);
+}
+
+
+// === App Controller ===
+
+
+// Merge all cards into a flat array
+function getAllCards() {
+  const cards = [...TAROT_DATA.majorArcana];
+  if (TAROT_DATA.minorArcana.wands) cards.push(...TAROT_DATA.minorArcana.wands);
+  if (TAROT_DATA.minorArcana.cups) cards.push(...TAROT_DATA.minorArcana.cups);
+  cards.push(...SWORDS_DATA);
+  cards.push(...PENTACLES_DATA);
+  return cards;
+}
+
+// State
+let currentPage = 'landing';
+let userQuestion = '';
+let questionAnalysis = null;
+let selectedSpreadId = null;
+let cardSelector = null;
+let readingResult = null;
+
+// DOM refs
+const pages = {
+  landing: document.getElementById('page-landing'),
+  question: document.getElementById('page-question'),
+  spread: document.getElementById('page-spread'),
+  drawing: document.getElementById('page-drawing'),
+  reading: document.getElementById('page-reading')
+};
+
+// Navigation
+function showPage(pageId) {
+  Object.values(pages).forEach(p => p.classList.remove('active'));
+  pages[pageId].classList.add('active');
+  currentPage = pageId;
+  window.scrollTo(0, 0);
+}
+
+// === Landing Page ===
+document.getElementById('btn-start').addEventListener('click', () => {
+  showPage('question');
+});
+
+// === Question Page ===
+const questionInput = document.getElementById('question-input');
+const charCount = document.getElementById('char-count');
+const btnAsk = document.getElementById('btn-ask');
+
+questionInput.addEventListener('input', () => {
+  const len = questionInput.value.trim().length;
+  charCount.textContent = questionInput.value.length;
+  btnAsk.disabled = len < 2;
+});
+
+document.querySelectorAll('.tag').forEach(tag => {
+  tag.addEventListener('click', () => {
+    questionInput.value = tag.dataset.question;
+    questionInput.dispatchEvent(new Event('input'));
+  });
+});
+
+document.getElementById('btn-back-landing').addEventListener('click', () => {
+  showPage('landing');
+});
+
+btnAsk.addEventListener('click', () => {
+  userQuestion = questionInput.value.trim();
+  questionAnalysis = analyzeQuestion(userQuestion);
+  selectedSpreadId = questionAnalysis.recommendedSpread;
+  renderSpreadSelection();
+  showPage('spread');
+});
+
+// === Spread Selection ===
+function renderSpreadSelection() {
+  const grid = document.getElementById('spread-grid');
+  const recName = document.getElementById('recommended-spread-name');
+
+  const recommended = getSpread(selectedSpreadId);
+  recName.textContent = recommended.name;
+
+  grid.innerHTML = '';
+  getAllSpreads().forEach(spread => {
+    const card = document.createElement('div');
+    card.className = 'spread-card' +
+      (spread.id === selectedSpreadId ? ' selected' : '') +
+      (spread.id === questionAnalysis.recommendedSpread ? ' recommended' : '');
+    card.dataset.spreadId = spread.id;
+
+    const dots = Array(spread.cardCount).fill('<span class="spread-card__dot"></span>').join('');
+
+    card.innerHTML = `
+      <div class="spread-card__name">${spread.name}</div>
+      <div class="spread-card__count">${spread.cardCount} 张牌</div>
+      <div class="spread-card__dots">${dots}</div>
+      <div class="spread-card__desc">${spread.description}</div>
+    `;
+
+    card.addEventListener('click', () => {
+      grid.querySelectorAll('.spread-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedSpreadId = spread.id;
+      recName.textContent = spread.name;
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('btn-back-question').addEventListener('click', () => {
+  showPage('question');
+});
+
+document.getElementById('btn-confirm-spread').addEventListener('click', () => {
+  const spread = getSpread(selectedSpreadId);
+  const allCards = getAllCards();
+  cardSelector = new CardSelector(allCards, spread);
+  renderDrawingPage();
+  showPage('drawing');
+});
+
+// === Drawing Page ===
+function renderDrawingPage() {
+  renderSpreadPreview();
+  renderDeckFan();
+  updateDrawingUI();
+}
+
+function renderSpreadPreview() {
+  const container = document.getElementById('spread-preview');
+  const spread = cardSelector.spread;
+  container.innerHTML = '';
+
+  spread.positions.forEach((pos, i) => {
+    const slot = document.createElement('div');
+    slot.className = 'preview-slot' + (i === 0 ? ' current' : '');
+    slot.id = `preview-slot-${i}`;
+    slot.innerHTML = `<span class="preview-slot__label">${pos.name}</span>`;
+    container.appendChild(slot);
+  });
+}
+
+function isMobile() {
+  return window.innerWidth <= 768;
+}
+
+function renderDeckFan() {
+  const fan = document.getElementById('deck-fan');
+  fan.innerHTML = '';
+
+  const deckSize = cardSelector.getDeckSize();
+  const mobile = isMobile();
+  const displayCount = mobile ? Math.min(deckSize, 24) : Math.min(deckSize, 30);
+
+  if (mobile) {
+    // Grid layout for mobile
+    for (let i = 0; i < displayCount; i++) {
+      const card = document.createElement('div');
+      card.className = 'deck-fan__card';
+      card.dataset.index = i;
+      card.addEventListener('click', () => handleCardSelect(parseInt(card.dataset.index)));
+      fan.appendChild(card);
+    }
+  } else {
+    // Fan layout for desktop
+    const totalAngle = 80;
+    const startAngle = -totalAngle / 2;
+    const step = totalAngle / (displayCount - 1 || 1);
+
+    for (let i = 0; i < displayCount; i++) {
+      const card = document.createElement('div');
+      card.className = 'deck-fan__card';
+      const angle = startAngle + step * i;
+      const translateX = angle * 2.5;
+      card.style.setProperty('--fan-rotate', `rotate(${angle}deg)`);
+      card.style.transform = `rotate(${angle}deg)`;
+      card.style.left = `calc(50% + ${translateX}px - 25px)`;
+      card.style.zIndex = i;
+      card.dataset.index = i;
+
+      card.addEventListener('click', () => handleCardSelect(parseInt(card.dataset.index)));
+      fan.appendChild(card);
+    }
+  }
+}
+
+function updateDrawingUI() {
+  const pos = cardSelector.getCurrentPosition();
+  const progress = cardSelector.getProgress();
+
+  document.getElementById('current-position-name').textContent = pos.name;
+  document.getElementById('current-position-desc').textContent = pos.description;
+  document.getElementById('draw-progress-text').textContent = `第 ${progress.current}/${progress.total} 张`;
+  document.getElementById('draw-progress-bar').style.width =
+    `${((progress.current - 1) / progress.total) * 100}%`;
+
+  // Update preview slots
+  const spread = cardSelector.spread;
+  spread.positions.forEach((_, i) => {
+    const slot = document.getElementById(`preview-slot-${i}`);
+    if (!slot) return;
+    slot.classList.remove('current');
+    if (i < cardSelector.currentPositionIndex) {
+      slot.classList.add('filled');
+    } else if (i === cardSelector.currentPositionIndex) {
+      slot.classList.add('current');
+    }
+  });
+}
+
+function handleCardSelect(deckIndex) {
+  const result = cardSelector.selectCard(deckIndex);
+  showCardReveal(result.card, result.isReversed, result.isComplete);
+}
+
+function showCardReveal(card, isReversed, isComplete) {
+  const overlay = document.getElementById('card-reveal-overlay');
+  const cardInner = document.getElementById('reveal-card-inner');
+  const btnContinue = document.getElementById('btn-continue-draw');
+
+  // Set card front content
+  document.getElementById('reveal-card-number').textContent =
+    card.arcana === 'major' ? toRoman(card.number) : card.suitCn;
+  document.getElementById('reveal-card-name').textContent = card.name;
+  document.getElementById('reveal-card-symbol').textContent = card.symbol || '✦';
+
+  const orientEl = document.getElementById('reveal-card-orientation');
+  orientEl.textContent = isReversed ? '逆位 ↓' : '正位 ↑';
+  orientEl.className = 'card-front__orientation card-front__orientation--' +
+    (isReversed ? 'reversed' : 'upright');
+
+  document.getElementById('reveal-card-keywords').textContent =
+    card.keywords.join(' · ');
+
+  // Show overlay and trigger flip
+  overlay.classList.add('active');
+  cardInner.classList.remove('flipped');
+
+  setTimeout(() => {
+    cardInner.classList.add('flipped');
+  }, 300);
+
+  btnContinue.textContent = isComplete ? '查看解读 →' : '继续抽牌 →';
+  btnContinue.onclick = () => {
+    overlay.classList.remove('active');
+    cardInner.classList.remove('flipped');
+
+    if (isComplete) {
+      generateAndShowReading();
+    } else {
+      renderDeckFan();
+      updateDrawingUI();
+    }
+  };
+}
+
+function toRoman(num) {
+  const romans = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX',
+    'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
+  return romans[num] || String(num);
+}
+
+// === Reading Page ===
+function generateAndShowReading() {
+  const results = cardSelector.getResults();
+  const spread = cardSelector.spread;
+  readingResult = generateReading(
+    userQuestion,
+    questionAnalysis.contextKey,
+    results,
+    spread
+  );
+
+  renderReadingPage(results);
+  showPage('reading');
+}
+
+function renderReadingPage(results) {
+  document.getElementById('reading-question').textContent = userQuestion;
+
+  // Spread overview (mini cards)
+  const spreadDisplay = document.getElementById('reading-spread');
+  spreadDisplay.innerHTML = '';
+  results.forEach(({ card, position, isReversed }) => {
+    const mini = document.createElement('div');
+    mini.className = 'reading-card-mini';
+    mini.innerHTML = `
+      <div class="reading-card-mini__visual ${isReversed ? 'reversed' : ''}">
+        <span>${card.symbol || '✦'}</span>
+        <span style="font-size:0.6rem">${card.name}</span>
+        <span style="font-size:0.5rem">${isReversed ? '逆位' : '正位'}</span>
+      </div>
+      <div class="reading-card-mini__position">${position.name}</div>
+    `;
+    spreadDisplay.appendChild(mini);
+  });
+
+  // Card details
+  const detailContainer = document.getElementById('reading-cards-detail');
+  detailContainer.innerHTML = '';
+  readingResult.cardReadings.forEach(reading => {
+    const detail = document.createElement('div');
+    detail.className = 'card-detail';
+    detail.innerHTML = `
+      <div class="card-detail__header">
+        <span class="card-detail__position">${reading.positionName}</span>
+        <span class="card-detail__name">${reading.cardSymbol} ${reading.cardName}</span>
+        <span class="card-detail__badge card-detail__badge--${reading.isReversed ? 'reversed' : 'upright'}">
+          ${reading.isReversed ? '逆位' : '正位'}
+        </span>
+      </div>
+      <div class="card-detail__meaning">${reading.interpretation}</div>
+    `;
+    detailContainer.appendChild(detail);
+  });
+
+  // Synthesis
+  document.getElementById('synthesis-text').innerHTML =
+    readingResult.synthesis.split('\n\n').map(p => `<p>${p}</p>`).join('');
+
+  // Advice
+  document.getElementById('advice-text').innerHTML =
+    readingResult.advice.split('\n\n').map(p => `<p>${p}</p>`).join('');
+}
+
+document.getElementById('btn-restart').addEventListener('click', () => {
+  questionInput.value = '';
+  charCount.textContent = '0';
+  btnAsk.disabled = true;
+  userQuestion = '';
+  questionAnalysis = null;
+  selectedSpreadId = null;
+  cardSelector = null;
+  readingResult = null;
+  showPage('landing');
+});
+
+// === Particle Background ===
+function initParticles() {
+  const canvas = document.getElementById('particles-bg');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let animationId;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function createParticles() {
+    particles = [];
+    const count = Math.floor((canvas.width * canvas.height) / 15000);
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2 + 0.5,
+        speedY: Math.random() * 0.3 + 0.1,
+        speedX: (Math.random() - 0.5) * 0.2,
+        opacity: Math.random() * 0.6 + 0.2
+      });
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(212, 175, 55, ${p.opacity})`;
+      ctx.fill();
+
+      p.y -= p.speedY;
+      p.x += p.speedX;
+
+      if (p.y < -10) {
+        p.y = canvas.height + 10;
+        p.x = Math.random() * canvas.width;
+      }
+    });
+
+    animationId = requestAnimationFrame(animate);
+  }
+
+  resize();
+  createParticles();
+  animate();
+
+  window.addEventListener('resize', () => {
+    resize();
+    createParticles();
+  });
+}
+
+// Init
+initParticles();
+
+  </script>
+</body>
+</html>
