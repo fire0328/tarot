@@ -2,7 +2,9 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>塔罗之镜 - 探索内心的智慧指引</title>
   <style>
 /* ============================================
@@ -4224,15 +4226,7 @@ let questionAnalysis = null;
 let selectedSpreadId = null;
 let cardSelector = null;
 let readingResult = null;
-
-// DOM refs
-const pages = {
-  landing: document.getElementById('page-landing'),
-  question: document.getElementById('page-question'),
-  spread: document.getElementById('page-spread'),
-  drawing: document.getElementById('page-drawing'),
-  reading: document.getElementById('page-reading')
-};
+let pages = {};
 
 // Navigation
 function showPage(pageId) {
@@ -4242,40 +4236,137 @@ function showPage(pageId) {
   window.scrollTo(0, 0);
 }
 
-// === Landing Page ===
-document.getElementById('btn-start').addEventListener('click', () => {
-  showPage('question');
-});
+// === Particle Background ===
+function initParticles() {
+  const canvas = document.getElementById('particles-bg');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  let particles = [];
+  let animationId;
 
-// === Question Page ===
-const questionInput = document.getElementById('question-input');
-const charCount = document.getElementById('char-count');
-const btnAsk = document.getElementById('btn-ask');
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
 
-questionInput.addEventListener('input', () => {
-  const len = questionInput.value.trim().length;
-  charCount.textContent = questionInput.value.length;
-  btnAsk.disabled = len < 2;
-});
+  function createParticles() {
+    particles = [];
+    const count = Math.min(Math.floor((canvas.width * canvas.height) / 15000), 80);
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2 + 0.5,
+        speedY: Math.random() * 0.3 + 0.1,
+        speedX: (Math.random() - 0.5) * 0.2,
+        opacity: Math.random() * 0.6 + 0.2
+      });
+    }
+  }
 
-document.querySelectorAll('.tag').forEach(tag => {
-  tag.addEventListener('click', () => {
-    questionInput.value = tag.dataset.question;
-    questionInput.dispatchEvent(new Event('input'));
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(212, 175, 55, ${p.opacity})`;
+      ctx.fill();
+
+      p.y -= p.speedY;
+      p.x += p.speedX;
+
+      if (p.y < -10) {
+        p.y = canvas.height + 10;
+        p.x = Math.random() * canvas.width;
+      }
+    });
+
+    animationId = requestAnimationFrame(animate);
+  }
+
+  resize();
+  createParticles();
+  animate();
+
+  window.addEventListener('resize', () => {
+    resize();
+    createParticles();
   });
-});
+}
 
-document.getElementById('btn-back-landing').addEventListener('click', () => {
-  showPage('landing');
-});
+// === App Init (wait for DOM) ===
+function initApp() {
+  pages = {
+    landing: document.getElementById('page-landing'),
+    question: document.getElementById('page-question'),
+    spread: document.getElementById('page-spread'),
+    drawing: document.getElementById('page-drawing'),
+    reading: document.getElementById('page-reading')
+  };
 
-btnAsk.addEventListener('click', () => {
-  userQuestion = questionInput.value.trim();
-  questionAnalysis = analyzeQuestion(userQuestion);
-  selectedSpreadId = questionAnalysis.recommendedSpread;
-  renderSpreadSelection();
-  showPage('spread');
-});
+  // === Landing Page ===
+  document.getElementById('btn-start').addEventListener('click', () => {
+    showPage('question');
+  });
+
+  // === Question Page ===
+  const questionInput = document.getElementById('question-input');
+  const charCount = document.getElementById('char-count');
+  const btnAsk = document.getElementById('btn-ask');
+
+  questionInput.addEventListener('input', () => {
+    const len = questionInput.value.trim().length;
+    charCount.textContent = questionInput.value.length;
+    btnAsk.disabled = len < 2;
+  });
+
+  document.querySelectorAll('.tag').forEach(tag => {
+    tag.addEventListener('click', () => {
+      questionInput.value = tag.dataset.question;
+      questionInput.dispatchEvent(new Event('input'));
+    });
+  });
+
+  document.getElementById('btn-back-landing').addEventListener('click', () => {
+    showPage('landing');
+  });
+
+  btnAsk.addEventListener('click', () => {
+    userQuestion = questionInput.value.trim();
+    questionAnalysis = analyzeQuestion(userQuestion);
+    selectedSpreadId = questionAnalysis.recommendedSpread;
+    renderSpreadSelection();
+    showPage('spread');
+  });
+
+  document.getElementById('btn-back-question').addEventListener('click', () => {
+    showPage('question');
+  });
+
+  document.getElementById('btn-confirm-spread').addEventListener('click', () => {
+    const spread = getSpread(selectedSpreadId);
+    const allCards = getAllCards();
+    cardSelector = new CardSelector(allCards, spread);
+    renderDrawingPage();
+    showPage('drawing');
+  });
+
+  document.getElementById('btn-restart').addEventListener('click', () => {
+    questionInput.value = '';
+    charCount.textContent = '0';
+    btnAsk.disabled = true;
+    userQuestion = '';
+    questionAnalysis = null;
+    selectedSpreadId = null;
+    cardSelector = null;
+    readingResult = null;
+    showPage('landing');
+  });
+
+  initParticles();
+}
 
 // === Spread Selection ===
 function renderSpreadSelection() {
@@ -4312,18 +4403,6 @@ function renderSpreadSelection() {
     grid.appendChild(card);
   });
 }
-
-document.getElementById('btn-back-question').addEventListener('click', () => {
-  showPage('question');
-});
-
-document.getElementById('btn-confirm-spread').addEventListener('click', () => {
-  const spread = getSpread(selectedSpreadId);
-  const allCards = getAllCards();
-  cardSelector = new CardSelector(allCards, spread);
-  renderDrawingPage();
-  showPage('drawing');
-});
 
 // === Drawing Page ===
 function renderDrawingPage() {
@@ -4529,78 +4608,11 @@ function renderReadingPage(results) {
     readingResult.advice.split('\n\n').map(p => `<p>${p}</p>`).join('');
 }
 
-document.getElementById('btn-restart').addEventListener('click', () => {
-  questionInput.value = '';
-  charCount.textContent = '0';
-  btnAsk.disabled = true;
-  userQuestion = '';
-  questionAnalysis = null;
-  selectedSpreadId = null;
-  cardSelector = null;
-  readingResult = null;
-  showPage('landing');
-});
-
-// === Particle Background ===
-function initParticles() {
-  const canvas = document.getElementById('particles-bg');
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-  let animationId;
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-
-  function createParticles() {
-    particles = [];
-    const count = Math.floor((canvas.width * canvas.height) / 15000);
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        size: Math.random() * 2 + 0.5,
-        speedY: Math.random() * 0.3 + 0.1,
-        speedX: (Math.random() - 0.5) * 0.2,
-        opacity: Math.random() * 0.6 + 0.2
-      });
-    }
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    particles.forEach(p => {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(212, 175, 55, ${p.opacity})`;
-      ctx.fill();
-
-      p.y -= p.speedY;
-      p.x += p.speedX;
-
-      if (p.y < -10) {
-        p.y = canvas.height + 10;
-        p.x = Math.random() * canvas.width;
-      }
-    });
-
-    animationId = requestAnimationFrame(animate);
-  }
-
-  resize();
-  createParticles();
-  animate();
-
-  window.addEventListener('resize', () => {
-    resize();
-    createParticles();
-  });
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
 }
-
-// Init
-initParticles();
 
   </script>
 </body>
